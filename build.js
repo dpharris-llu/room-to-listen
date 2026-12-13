@@ -14,9 +14,10 @@ for(const dir of dirs){
  const source=dir==='read-aloud'?['engine/conversation.js','engine/core.js','app.js']:['engine.js','app.js']
  cases.push(';(function(registerGame){\nconst data={book:'+JSON.stringify(book).replaceAll('<','\\u003c')+', images:portraits('+JSON.stringify(ids)+')}\n'+source.map(f=>read(dir+'/'+f)).join('\n')+'\n})(registerGame);')
 }
-const js='const catalog='+JSON.stringify(require('./referrals.json'))+';const art='+JSON.stringify(art)+';\n'+read('menu.js').replace('/*CASES*/',()=>cases.join('\n'))
+const js='const shelf='+JSON.stringify(require('./library.json')).replaceAll('<','\\u003c')+';const catalog='+JSON.stringify(require('./referrals.json'))+';const art='+JSON.stringify(art)+';\n'+read('library.js')+'\n'+read('menu.js').replace('/*CASES*/',()=>cases.join('\n'))
 const html=read('read-aloud/template.html').replace('Room to Listen • Read Aloud','Room to Listen • Harbor High')
-.replace('</style>',()=>read('menu.css')+'</style>').replace('<nav>','<nav hidden><button class="sun" data-menu="home">Desk</button>')
+.replace('</style>',()=>read('menu.css')+'</style>').replace('<nav>','<nav hidden><button class="sun" data-menu="home">Desk</button><button data-read="2">Resource Library</button>')
 .replace('<footer>','<footer hidden>').replace('Harbor High · Amplify RJ Read Aloud · 1.0','Harbor High · Room to Listen')
+ .replace('<script>', '<dialog id="reading" aria-labelledby="readingTitle"><div class="row"><h2 id="readingTitle"></h2><button id="readingClose" data-read="close">Close</button></div><div id="readingBody"></div></dialog><script>')
 .replace('/*BUNDLE*/',()=>js)
 fs.writeFileSync('index.html',html)

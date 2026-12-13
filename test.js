@@ -6,14 +6,23 @@ function boot(saved={},offline=false){
  const nodes={}
  const context=vm.createContext({document:{querySelector:k=>nodes[k]??={focus(){},showModal(){},close(){}},addEventListener:(k,f)=>{assert(!click);click=f}},window:{scrollTo(){}},localStorage:{getItem:k=>saved[k],setItem(k,v){if(offline)throw Error();saved[k]=v}}})
  vm.runInContext(js,context)
- return {see:()=>nodes['#stage'].innerHTML,hit:(a,menu)=>click({target:{closest:()=>({dataset:{a,menu}})}}),menu:i=>click({target:{closest:()=>({dataset:{menu:String(i)}})}}),status:i=>vm.runInContext('controllers['+i+'].progress()',context)}
+ return {read:read=>{click({target:{closest:()=>({dataset:{read}})}});return nodes['#readingBody'].innerHTML},see:()=>nodes['#stage'].innerHTML,hit:(a,menu)=>click({target:{closest:()=>({dataset:{a,menu}})}}),menu:i=>click({target:{closest:()=>({dataset:{menu:String(i)}})}}),status:i=>vm.runInContext('controllers['+i+'].progress()',context)}
 }
 for(const blocked of [false,true]){
  const saved={}
  let u=boot(saved,blocked)
  assert(u.see().includes('Read Aloud')&&u.see().includes('The Cut'))
+ assert(u.read('0').includes('Restorative Justice Tree'))
+ assert(u.read('1').includes('Castro-Harris'))
+ u.read('close')
  for(let i=0;i<2;i++){
-  u.menu('file-'+i);assert(u.see().includes('Intake note'));assert(!u.status(i).started);u.menu(i);u.hit('pick-a');u.menu('home')
+  u.menu('file-'+i);assert(u.see().includes('Intake note'));assert(!u.status(i).started);u.menu(i);u.hit('pick-a')
+  const scene=u.see(),state=JSON.stringify(u.status(i))
+  assert(u.read('2').includes('Circle practice'))
+  u.read('close')
+  assert.equal(u.see(),scene)
+  assert.equal(JSON.stringify(u.status(i)),state)
+  u.menu('home')
  }
  assert.equal(u.see().match(/In progress/g).length,2)
  if(!blocked)u=boot(saved)

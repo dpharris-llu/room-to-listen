@@ -16,3 +16,5 @@ node test.js
 ```
 
 The root build uses the original story sources directly. The combined HTML embeds both controllers and a single shared portrait collection. referrals.json contains intake notes and dates. menu.js and menu.css define navigation. Per-case folders contain story JSON, game logic, test scripts and optional standalone builds. The integration test exercises both complete paths and case switching with a simulated document. It does not test Safari rendering.
+
+Edit library.json for the offline reference material and online links. Run node build.js and node test.js before committing the rebuilt index.html.

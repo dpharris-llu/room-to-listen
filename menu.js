@@ -30,10 +30,11 @@ function route(i,file=-1){
   document.title='Room to Listen • Harbor High'
   const count=controllers.filter(c=>c.progress().done).length
   el('#stage').innerHTML=file>=0?
-   `<div class="desk brief"><button data-menu="home">← Back to desk</button><h1>Referral brief</h1>${folder(catalog[file],file,true)}</div>`:
+   `<div class="desk brief"><button data-menu="home">← Back to desk</button> <button data-read="2">Resource Library</button><h1>Referral brief</h1>${folder(catalog[file],file,true)}</div>`:
    `<div class="desk"><div class="row"><small class="loss">Amplify RJ · Harbor High</small><small>${count} of ${catalog.length} complete</small></div>
    <h1>From your desk</h1>
    <p>You’ve recently been appointed as the school’s restorative justice facilitator. Over the course of the school year, you’ll navigate relationships, respond to harm, and help build a stronger school community.</p>
+   ${deskTools}<h2>My Referrals</h2>
    <p>The following referrals have come across your desk.</p>
    <div class="folders">${catalog.map((c,j)=>folder(c,j)).join('')}</div>
    <p class="hint">Open either folder. Return to <b>Desk</b> anytime. Progress saves separately in this browser when storage is available.</p></div>`
@@ -44,6 +45,8 @@ function route(i,file=-1){
  heading.focus({preventScroll:true})
 }
 document.addEventListener('click',event=>{
+ const read=event.target.closest('button')?.dataset.read
+ if(read!==undefined)return resources(read)
  const target=event.target.closest('button')?.dataset.menu
  if(target==='home')return route(-1)
  if(target?.startsWith('file-'))return route(-1,Number(target.slice(5)))
