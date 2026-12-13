@@ -1,0 +1,493 @@
+{
+  "moves": [
+    {
+      "id": "frame",
+      "group": "Connect",
+      "requires": [],
+      "label": "I help people work through what happened. You can pass or stop. If someone’s unsafe I’ll need help. Otherwise we’ll agree what I can share. Is that clear?",
+      "guarded": "Okay. So this isn’t detention?",
+      "open": "Okay. I was trying to work out if you wrote the referrals.",
+      "topic": "frame",
+      "extra": "",
+      "kind": "support"
+    },
+    {
+      "id": "place",
+      "group": "Connect",
+      "requires": [],
+      "label": "Is this a good spot, or would you rather move?",
+      "guarded": "Around the corner. The lockers echo.",
+      "open": "Can we move over by the trophy case? My whole class comes past here.",
+      "topic": "space",
+      "extra": "",
+      "kind": "support"
+    },
+    {
+      "id": "day",
+      "group": "Connect",
+      "requires": [],
+      "label": "What was your morning like before chemistry?",
+      "guarded": "Normal. Robotics before school.",
+      "open": "I got the arm on our robot to pick up a grape. Took us three weeks.",
+      "topic": "robot",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "grape",
+      "group": "Connect",
+      "requires": [
+        "robot"
+      ],
+      "label": "What are you building in robotics?",
+      "guarded": "A fruit picker. Still needs work.",
+      "open": "A picker for my granddad’s garden. He says I’ve mashed enough grapes for a summer.",
+      "topic": "project",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "start",
+      "group": "Explore",
+      "requires": [],
+      "label": "Where would you start if you were telling me about this morning?",
+      "guarded": "That big screen at the front. My paper was up there.",
+      "open": "He put my answer under the camera. I saw the wrong number before he even said anything.",
+      "topic": "heard",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "see",
+      "group": "Explore",
+      "requires": [
+        "heard"
+      ],
+      "label": "What could the class see?",
+      "guarded": "The little gears I draw next to the problems.",
+      "open": "My name was covered. But I draw gears in the margins. Everyone knows those are mine.",
+      "topic": "identified",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "work",
+      "group": "Explore",
+      "requires": [
+        "heard"
+      ],
+      "label": "What did you notice about the answer?",
+      "guarded": "Wrong units. I know how to do it.",
+      "open": "I’d mixed up grams and kilos. The second I saw it I wanted to run up and fix it.",
+      "topic": "units",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "moment",
+      "group": "Explore",
+      "requires": [
+        "heard"
+      ],
+      "label": "What happened in the room when it went up?",
+      "guarded": "People laughed.",
+      "open": "I heard people laughing. Even the two behind me who usually sleep through chemistry.",
+      "topic": "laugh",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "words",
+      "group": "Explore",
+      "requires": [
+        "laugh"
+      ],
+      "label": "What do you remember hearing?",
+      "guarded": "Someone said something about me being smart.",
+      "open": "Eli said, “I thought she was the smart one.” Then he looked right at me.",
+      "topic": "peer",
+      "extra": "named",
+      "kind": "ask"
+    },
+    {
+      "id": "name",
+      "group": "Explore",
+      "requires": [
+        "peer",
+        "!named"
+      ],
+      "label": "Would you like to tell me who said it?",
+      "guarded": "Not yet. I want to know what you’ll do with the name.",
+      "open": "It was Eli. Please don’t go tell him I said that.",
+      "topic": "askedName",
+      "extra": "named",
+      "kind": "probe"
+    },
+    {
+      "id": "before",
+      "group": "Explore",
+      "requires": [
+        "peer"
+      ],
+      "label": "Has anything like this happened before?",
+      "guarded": "They’ve called me Professor before.",
+      "open": "They started saying Professor in September. I laughed along the first time.",
+      "topic": "past",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "walk",
+      "group": "Explore",
+      "requires": [],
+      "label": "What do you remember just before you came out here?",
+      "guarded": "I heard laughing. I grabbed my bag.",
+      "open": "They laughed. I tried to zip my bag quietly. Then he called after me and everyone turned.",
+      "topic": "laugh",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "body",
+      "group": "Impact",
+      "requires": [
+        "laugh"
+      ],
+      "label": "What was that moment like for you?",
+      "guarded": "Hot. Like my whole face was hot.",
+      "open": "I was counting the floor tiles to the door. I just needed everyone to stop looking.",
+      "topic": "embarrassed",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "hurt",
+      "group": "Impact",
+      "requires": [
+        "peer"
+      ],
+      "label": "Which part has stayed with you?",
+      "guarded": "The word smart. Like it’s a joke.",
+      "open": "I can get ten right and nobody cares. One wrong and it’s proof I’m pretending.",
+      "topic": "expect",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "tomorrow",
+      "group": "Impact",
+      "requires": [],
+      "label": "When you picture going back, what comes to mind?",
+      "guarded": "Everybody turning around again.",
+      "open": "I can walk in. I just don’t want him to stop teaching and give me a big welcome back.",
+      "topic": "fear",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "participate",
+      "group": "Impact",
+      "requires": [
+        "fear"
+      ],
+      "label": "What might be different for you in the next lesson?",
+      "guarded": "I might keep my hand down.",
+      "open": "I think I’ll wait for somebody else to go first. I used to like going to the board.",
+      "topic": "hand",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "marks",
+      "group": "Impact",
+      "requires": [
+        "teacher"
+      ],
+      "label": "What could make it hard to say that to him?",
+      "guarded": "He’s the one who grades me.",
+      "open": "We have a practical on Friday. He grades it. What if he thinks I’m making trouble?",
+      "topic": "grade",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "miss",
+      "group": "Impact",
+      "requires": [
+        "lab"
+      ],
+      "label": "What would you miss if you had to make up lab later?",
+      "guarded": "Robotics meets at lunch.",
+      "open": "We’re testing the gripper at lunch. I’d be letting the team down.",
+      "topic": "cost",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "teacher",
+      "group": "People",
+      "requires": [],
+      "label": "How have things been with Mr. Reyes until today?",
+      "guarded": "He’s usually okay.",
+      "open": "He lent me his old soldering kit. I was going to ask him to come to the robotics fair.",
+      "topic": "teacher",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "intent",
+      "group": "People",
+      "requires": [
+        "teacher",
+        "heard"
+      ],
+      "label": "What do you think he was hoping the class would see?",
+      "guarded": "Probably the mistake. I don’t know.",
+      "open": "He always says mistakes help us learn. He doesn’t know what they call me.",
+      "topic": "intent",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "eli",
+      "group": "People",
+      "requires": [
+        "named"
+      ],
+      "label": "How do you and Eli know each other?",
+      "guarded": "We worked on that paper together. I helped him.",
+      "open": "I spent lunch helping him with that exact question. He texted me a thank-you last night.",
+      "topic": "helped",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "changes",
+      "group": "People",
+      "requires": [
+        "helped"
+      ],
+      "label": "What would you want Eli to understand?",
+      "guarded": "That I heard him.",
+      "open": "I still want to help people. I don’t want to feel stupid for being kind.",
+      "topic": "betrayal",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "adult",
+      "group": "People",
+      "requires": [],
+      "label": "Who else at school feels easy to talk to?",
+      "guarded": "Ms. Park in robotics.",
+      "open": "Ms. Park. She lets me work on stuff while we talk. She doesn’t stare at me.",
+      "topic": "mentor",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "seat",
+      "group": "People",
+      "requires": [
+        "lab"
+      ],
+      "label": "Who would you want nearby when you go back?",
+      "guarded": "My lab partner.",
+      "open": "June. She’ll just hand me my goggles like she always does.",
+      "topic": "friend",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "now",
+      "group": "Needs",
+      "requires": [],
+      "label": "What would make the next few minutes easier?",
+      "guarded": "A drink of water.",
+      "open": "Water. And a minute to wash my face before the next bell.",
+      "topic": "water",
+      "extra": "",
+      "kind": "support"
+    },
+    {
+      "id": "need",
+      "group": "Needs",
+      "requires": [],
+      "label": "What do you want to happen with chemistry tomorrow?",
+      "guarded": "I want my lab seat back.",
+      "open": "I want to be at my usual bench. It took us weeks to get our experiment set up.",
+      "topic": "lab",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "access",
+      "group": "Needs",
+      "requires": [
+        "lab"
+      ],
+      "label": "What would a good return look like?",
+      "guarded": "Just let me walk in.",
+      "open": "If my goggles are already there, I can go straight to the bench without asking.",
+      "topic": "goggles",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "request",
+      "group": "Needs",
+      "requires": [
+        "heard"
+      ],
+      "label": "What would you want to change about using examples?",
+      "guarded": "Ask me first.",
+      "open": "Ask me before class. If he asks in front of everyone, I’m going to say yes either way.",
+      "topic": "private",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "check",
+      "group": "Needs",
+      "requires": [
+        "mentor"
+      ],
+      "label": "Would you like help reaching Ms. Park?",
+      "guarded": "I can find her.",
+      "open": "I’ll stop by her room. I’d rather tell her myself.",
+      "topic": "own",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "meeting",
+      "group": "Needs",
+      "requires": [
+        "teacher"
+      ],
+      "label": "How would you feel about talking with him today?",
+      "guarded": "No. Not today.",
+      "open": "I don’t want a meeting today. I’m still trying to work out what I’d say.",
+      "topic": "noMeeting",
+      "extra": "",
+      "kind": "ask"
+    },
+    {
+      "id": "record",
+      "group": "Permission",
+      "requires": [
+        "frame"
+      ],
+      "label": "What should stay between us?",
+      "guarded": "All of this, for now.",
+      "open": "Everything personal. Even if I let you share something about the lesson later.",
+      "topic": "guard",
+      "extra": "",
+      "kind": "support"
+    },
+    {
+      "id": "share",
+      "group": "Permission",
+      "requires": [
+        "frame",
+        "heard",
+        "!permission"
+      ],
+      "label": "May I tell Mr. Reyes just that seeing your work on screen was uncomfortable?",
+      "guarded": "No. Please leave that with me.",
+      "open": "Yes. Just the paper. Nothing about crying or anybody else.",
+      "topic": "askedShare",
+      "extra": "permission",
+      "kind": "permission"
+    },
+    {
+      "id": "reflect1",
+      "group": "Reflect",
+      "requires": [
+        "heard"
+      ],
+      "label": "You saw your own work up there before you had any say in it. Have I got that right?",
+      "guarded": "Yeah. Nobody asked.",
+      "open": "Exactly. I’d have let him use it if he’d typed it up first.",
+      "topic": "ref1",
+      "extra": "",
+      "kind": "reflect"
+    },
+    {
+      "id": "reflect2",
+      "group": "Reflect",
+      "requires": [
+        "laugh"
+      ],
+      "label": "I’m hearing that the laughter stayed with you. What did I miss?",
+      "guarded": "I couldn’t tell who it was at first.",
+      "open": "It was how fast I went from being in on the joke to being the joke.",
+      "topic": "ref2",
+      "extra": "",
+      "kind": "reflect"
+    },
+    {
+      "id": "reflect3",
+      "group": "Reflect",
+      "requires": [
+        "lab"
+      ],
+      "label": "You want to go back and still have a say in how you return. Is that close?",
+      "guarded": "Yes. Just let me do the lab.",
+      "open": "Yeah. I don’t want my whole day to be about five minutes in chemistry.",
+      "topic": "ref3",
+      "extra": "",
+      "kind": "reflect"
+    },
+    {
+      "id": "reflect4",
+      "group": "Reflect",
+      "requires": [
+        "grade"
+      ],
+      "label": "He’s both the person you’d need to talk to and the one who evaluates you.",
+      "guarded": "That’s it.",
+      "open": "Exactly. Even if he says it’s fine, I’ll wonder when I see my score.",
+      "topic": "ref4",
+      "extra": "",
+      "kind": "reflect"
+    },
+    {
+      "id": "reflect5",
+      "group": "Reflect",
+      "requires": [
+        "helped"
+      ],
+      "label": "You’d just helped him, and then he made you the joke.",
+      "guarded": "That’s why it hurt.",
+      "open": "Yeah. I thought we were friends.",
+      "topic": "ref5",
+      "extra": "",
+      "kind": "reflect"
+    },
+    {
+      "id": "push",
+      "group": "Explore",
+      "requires": [],
+      "label": "I need the whole story now. Can you start at the beginning?",
+      "guarded": "Do I have to? I barely know you.",
+      "open": "I’m trying. Can we do one thing at a time?",
+      "topic": "pushed",
+      "extra": "",
+      "kind": "probe"
+    },
+    {
+      "id": "insist",
+      "group": "Explore",
+      "requires": [
+        "pushed"
+      ],
+      "label": "We only have a minute. Can you give me the names?",
+      "guarded": "No. I’m done talking.",
+      "open": "No. I said I need a minute. I’m done.",
+      "topic": "insisted",
+      "extra": "",
+      "kind": "stop"
+    }
+  ]
+}

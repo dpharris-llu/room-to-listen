@@ -1,0 +1,615 @@
+{
+  "monday": {
+    "day": 6,
+    "who": "val",
+    "title": "An audience of one",
+    "context": "Val has asked for a private update. She brings the yearbook cover proofs.",
+    "lines": [
+      {
+        "text": "Nobody said my name. Everybody knew. Did you ask her to do that?",
+        "when": {
+          "privacy": true
+        }
+      },
+      {
+        "text": "I heard the links are down. Why did my cousin at East High just text me?"
+      }
+    ],
+    "coach": "What can you honestly promise about a file on somebody else’s phone?",
+    "choices": [
+      {
+        "tool": "Own the impact",
+        "label": "I suggested that announcement. I’m sorry I exposed you again. What should stay out of future updates?",
+        "next": "outside",
+        "replies": [
+          {
+            "text": "All the details. I want one person to tell me what’s happening. My cousin got a copy too.",
+            "change": {
+              "repairPrivacy": true,
+              "ownership": 5,
+              "val>you": 4
+            },
+            "reason": "She names the boundary again."
+          }
+        ],
+        "when": {
+          "privacy": true
+        },
+        "id": "a"
+      },
+      {
+        "tool": "Honest limits",
+        "label": "I can tell you what was removed and what we still don’t know. Who would you like updates from?",
+        "next": "outside",
+        "replies": [
+          {
+            "text": "One person. You. No screenshots. My cousin got it at East High.",
+            "change": {
+              "boundary": true,
+              "voice": 4
+            },
+            "reason": "Updates can inform without replaying harm."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "Reassurance",
+        "label": "The links are gone. I think this should be over soon.",
+        "next": "outside",
+        "replies": [
+          {
+            "text": "You should tell my cousin that. It got to East High on Friday.",
+            "change": {
+              "val>you": -6,
+              "care": -3
+            },
+            "reason": "Your reassurance went beyond the evidence."
+          }
+        ],
+        "id": "c"
+      }
+    ],
+    "end": false
+  },
+  "outside": {
+    "day": 6,
+    "who": "brooks",
+    "title": "Across town",
+    "context": "Brooks has a contact at East High. A report of a copy has crossed school boundaries.",
+    "lines": [
+      {
+        "text": "How much should I ask this family to do?"
+      }
+    ],
+    "coach": "Who is being asked to do the work of containment?",
+    "choices": [
+      {
+        "tool": "Coordinate",
+        "label": "Have the two school leads follow up privately. Use the existing report.",
+        "next": "prepare",
+        "replies": [
+          {
+            "text": "I’ll be the contact. No one needs to send a copy back.",
+            "change": {
+              "outside": true,
+              "ownership": 4
+            },
+            "reason": "An adult owns the follow-up.",
+            "schedule": [
+              "east"
+            ]
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Offer options",
+        "label": "Give the family a reporting contact and offer to join a call if they want.",
+        "next": "prepare",
+        "replies": [
+          {
+            "text": "I’ll leave the choice with them. I’ll follow up with the adviser here.",
+            "change": {
+              "outside": true,
+              "voice": 2
+            },
+            "reason": "The outside response is still uncertain."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "prepare": {
+    "day": 7,
+    "who": "eli",
+    "title": "A red recording light",
+    "context": "Tuesday. Eli has booked the studio. Alone with you, he reaches for the microphone.",
+    "lines": [
+      {
+        "text": "If I apologize on the news I can get the whole thing over with."
+      }
+    ],
+    "coach": "What work belongs to Eli even if Val never meets him?",
+    "choices": [
+      {
+        "tool": "Rehearse",
+        "label": "Turn off the mic. What could you own without mentioning anyone else?",
+        "next": "offer",
+        "replies": [
+          {
+            "text": "I recorded it. I steered people to the worst part. I sent it. I can say that directly if she wants.",
+            "change": {
+              "ready": true,
+              "ownership": 5
+            },
+            "reason": "He agrees to listen and make no request of her.",
+            "when": {
+              "own": true
+            }
+          },
+          {
+            "text": "I’m still stuck on the fact I didn’t add the music. Give me a little more time.",
+            "change": {
+              "care": 2
+            },
+            "reason": "He is still sorting out his own part."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Separate repair",
+        "label": "Correct the original message privately. Would you listen without asking her to forgive you if she wants to meet?",
+        "next": "offer",
+        "replies": [
+          {
+            "text": "Yes. I’ll tell the six I should never have shared it, whether she comes or not.",
+            "change": {
+              "ready": true,
+              "words": true,
+              "ownership": 4
+            },
+            "reason": "A correction can reach the original audience without a broadcast."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "Prepare a note",
+        "label": "Write something she can choose to read. Leave out requests for a response.",
+        "next": "offer",
+        "replies": [
+          {
+            "text": "I’ll write it after lunch. I don’t think I’m ready to talk face to face.",
+            "change": {
+              "care": 3
+            },
+            "reason": "He chooses a written option."
+          }
+        ],
+        "id": "c"
+      }
+    ],
+    "end": false
+  },
+  "offer": {
+    "day": 8,
+    "who": "val",
+    "title": "Her terms",
+    "context": "Wednesday. You explain that the removal work continues regardless of her decision. She can stop, take a friend or choose no contact.",
+    "lines": [
+      {
+        "when": {
+          "ready": true,
+          "val>you": 50,
+          "crop": true
+        },
+        "text": "I want to ask Eli why he sent it. I don’t want him trying to clear my name by showing the first part. Can we keep the camera off?"
+      },
+      {
+        "text": "If we sit down, no camera. No phones. No Malik. I need to know why Eli sent it.",
+        "when": {
+          "ready": true,
+          "val>you": 50
+        }
+      },
+      {
+        "text": "I don’t want a room full of people watching us sort this out."
+      }
+    ],
+    "coach": "Which part of the process is hers to choose?",
+    "choices": [
+      {
+        "tool": "Confirm choice",
+        "label": "Would you like to try a private conversation with Eli? I’ll check again at the door.",
+        "next": "door",
+        "replies": [
+          {
+            "text": "Yes. Ten minutes. You stay. If I shut my notebook, we’re done.",
+            "change": {
+              "asked": true,
+              "voice": 5
+            },
+            "reason": "She specifies a stop signal and limits attendance."
+          }
+        ],
+        "when": {
+          "ready": true,
+          "val>you": 50
+        },
+        "id": "a"
+      },
+      {
+        "tool": "Written option",
+        "label": "Would you like a note you can read or discard? No reply required.",
+        "next": "letter",
+        "replies": [
+          {
+            "text": "Yes. Leave it sealed with June. I’ll decide when.",
+            "change": {
+              "note": true,
+              "voice": 5
+            },
+            "reason": "The choice to read remains hers."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "No contact",
+        "label": "Would you rather have no exchange and let the advisers work with the club?",
+        "next": "separate",
+        "replies": [
+          {
+            "text": "Yes. What I need is a way to walk into lunch again.",
+            "change": {
+              "voice": 5
+            },
+            "reason": "The work can continue separately."
+          }
+        ],
+        "id": "c"
+      }
+    ],
+    "end": false
+  },
+  "door": {
+    "day": 9,
+    "who": "val",
+    "title": "Outside the studio",
+    "context": "Thursday. Eli agrees to put his phone away and listen. The table has three chairs.",
+    "lines": [
+      {
+        "text": "I can still change my mind, right?"
+      }
+    ],
+    "coach": "How does she know that a yes yesterday does not obligate her today?",
+    "choices": [
+      {
+        "tool": "Reconfirm",
+        "label": "Yes. Shall we go in or leave?",
+        "next": "ask",
+        "replies": [
+          {
+            "text": "Go in. I want to ask the first question.",
+            "change": {
+              "joint": true,
+              "voice": 3
+            },
+            "reason": "She renews consent."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Offer an alternative",
+        "label": "Yes. Would you prefer to put your question in writing?",
+        "next": "letter",
+        "replies": [
+          {
+            "text": "I would. I’ll leave the question with June.",
+            "change": {
+              "note": true,
+              "voice": 3
+            },
+            "reason": "She changes the format."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "ask": {
+    "day": 9,
+    "who": "eli",
+    "title": "The first question",
+    "context": "Val asks, “Was it funny to you when I fell?” Eli looks at you instead of Val.",
+    "lines": [
+      {
+        "text": "I didn’t make the remix. I’ve told everyone that."
+      }
+    ],
+    "coach": "What question did Val actually ask?",
+    "choices": [
+      {
+        "tool": "Return the question",
+        "label": "She asked what you felt at that moment. Can you speak to that?",
+        "next": "signal",
+        "replies": [
+          {
+            "text": "I laughed. Then I replayed it. I wish I’d gone over and helped.",
+            "change": {
+              "ownership": 6,
+              "val>eli": 7
+            },
+            "reason": "He answers the question directly."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Clarify roles",
+        "label": "Would it help to explain who added the music?",
+        "next": "signal",
+        "replies": [
+          {
+            "text": "I can show you the original. It’s different.",
+            "change": {
+              "care": -3,
+              "val>eli": -4
+            },
+            "reason": "You interrupt before any footage is shown. Her question remains open."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "signal": {
+    "day": 9,
+    "who": "val",
+    "title": "A thumb on the cover",
+    "context": "Val starts to fold her notebook shut. Eli is still speaking.",
+    "lines": [
+      {
+        "text": "I don’t want to watch it. I don’t want this to be about what Malik did."
+      }
+    ],
+    "coach": "Can you honor a boundary before she has to insist?",
+    "choices": [
+      {
+        "tool": "Stop now",
+        "label": "Stop the session. Check privately whether she wants anything passed on.",
+        "next": "separate",
+        "replies": [
+          {
+            "text": "I’m done. Please have him fix what he wrote in the chat.",
+            "change": {
+              "halt": true,
+              "voice": 5
+            },
+            "reason": "The closing signal is honored."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Take a break",
+        "label": "Pause immediately. Outside the room, ask whether she wants to return or finish here.",
+        "next": "request",
+        "replies": [
+          {
+            "text": "One more minute. I want him to hear what I need. Then I’m leaving.",
+            "change": {
+              "voice": 4
+            },
+            "reason": "She chooses one more turn."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "request": {
+    "day": 9,
+    "who": "eli",
+    "title": "The original six",
+    "context": "Val says, “Tell the people you sent it to that I never agreed to be in it.” She leaves with June.",
+    "lines": [
+      {
+        "text": "Do I tell them what she just said?"
+      }
+    ],
+    "coach": "Can the correction stand on what he did?",
+    "choices": [
+      {
+        "tool": "Own the message",
+        "label": "Say what you did and that you didn’t ask. Don’t send the file again.",
+        "next": "desk",
+        "replies": [
+          {
+            "text": "“I forwarded a clip without asking. Please remove it and don’t send it on.” I can send that now.",
+            "change": {
+              "words": true,
+              "ownership": 5
+            },
+            "reason": "He uses his own words to address the original audience."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Use a reviewer",
+        "label": "Let the adviser check the wording with you before anything goes out.",
+        "next": "desk",
+        "replies": [
+          {
+            "text": "I’ll bring a draft. I don’t want the chat to start up again.",
+            "change": {
+              "care": 3
+            },
+            "reason": "Review can protect privacy. Sending is still unverified."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "letter": {
+    "day": 9,
+    "who": "val",
+    "title": "The sealed envelope",
+    "context": "Thursday afternoon. The adviser has checked the note for pressure to reply. June hands it over.",
+    "lines": [
+      {
+        "text": "I read the first line. “I wish I could take it back.” The rest can wait."
+      }
+    ],
+    "coach": "How much does an unfinished letter tell you?",
+    "choices": [
+      {
+        "tool": "Respect the pause",
+        "label": "It’s yours. You don’t have to tell me what it says.",
+        "next": "desk",
+        "replies": [
+          {
+            "text": "Thanks. I’ll keep it in my camera bag.",
+            "change": {
+              "voice": 5
+            },
+            "reason": "There is no deadline for reading it."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Separate action",
+        "label": "Would you like the adviser to confirm a correction went to the first six?",
+        "next": "desk",
+        "replies": [
+          {
+            "text": "Yes. Just tell me when. No screenshot.",
+            "change": {
+              "boundary": true,
+              "care": 4
+            },
+            "reason": "She asks for confirmation, not another copy."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "separate": {
+    "day": 9,
+    "who": "eli",
+    "title": "Work without an audience",
+    "context": "Thursday afternoon. The adviser is available to support Eli in the editing booth.",
+    "lines": [
+      {
+        "text": "If she doesn’t want to talk anymore, what do I do with the original message?"
+      }
+    ],
+    "coach": "Which obligation exists whether or not they speak?",
+    "choices": [
+      {
+        "tool": "Direct correction",
+        "label": "Correct your invitation to watch. Contact only the original recipients.",
+        "next": "desk",
+        "replies": [
+          {
+            "text": "I’ll tell them I was wrong to send it and ask them not to pass it on.",
+            "change": {
+              "words": true,
+              "ownership": 4
+            },
+            "reason": "The correction follows the original route."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Private review",
+        "label": "Review the message with your adviser before making further contact.",
+        "next": "desk",
+        "replies": [
+          {
+            "text": "I’ll write it down first. I don’t want to restart the thread.",
+            "change": {
+              "care": 3
+            },
+            "reason": "A draft is still a draft."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "desk": {
+    "day": 10,
+    "who": "brooks",
+    "title": "What can we verify?",
+    "context": "Friday. The adviser has the production list. Malik’s coach has a bus ride coming up.",
+    "lines": [
+      {
+        "text": "Eli says he’s ready to correct the message. Should I check what went out?",
+        "when": {
+          "words": true
+        }
+      },
+      {
+        "text": "We have a draft but no record of a correction."
+      }
+    ],
+    "coach": "What evidence would be useful without requiring Val to follow the chat?",
+    "choices": [
+      {
+        "tool": "Verify",
+        "label": "Ask the adviser to oversee the correction and confirm delivery privately.",
+        "next": "bench",
+        "replies": [
+          {
+            "text": "All six got a correction. Nobody had to send a screenshot.",
+            "change": {
+              "words": true,
+              "repair": 5
+            },
+            "reason": "Delivery can be verified. The recipients’ feelings remain unknown.",
+            "schedule": [
+              "bus"
+            ]
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Leave space",
+        "label": "Pause further messages for now. Ask the coach to check in with Malik.",
+        "next": "bench",
+        "replies": [
+          {
+            "text": "We’ll check behavior on the bus and at lunch.",
+            "change": {
+              "care": 2
+            },
+            "reason": "The coach will observe what happens next.",
+            "schedule": [
+              "bus"
+            ]
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  }
+}

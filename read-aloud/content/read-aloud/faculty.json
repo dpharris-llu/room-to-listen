@@ -1,0 +1,538 @@
+{
+  "office": {
+    "day": 2,
+    "who": "reyes",
+    "title": "On the other side of the desk",
+    "context": "Tuesday, 12:05 p.m. The lab is empty. Mr. Reyes turns the projector on. A strip of paper covers the student’s name. “This is the exact slide I used.”",
+    "lines": [
+      {
+        "text": "What do you want to know?"
+      }
+    ],
+    "coach": "Can he examine his own practice without hearing anything Nia kept private?",
+    "choices": [
+      {
+        "id": "screen",
+        "tool": "Explore",
+        "label": "Could we rewind to the moment you turned on the projector?",
+        "replies": [
+          {
+            "text": "I was facing the screen, circling the units. I heard a laugh behind me. I thought it was my joke.",
+            "change": {
+              "heardRoom": true,
+              "care": 3
+            },
+            "reason": "His position in the room limited what he heard."
+          }
+        ],
+        "after": "",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "angle",
+        "tool": "Explore",
+        "label": "What could you see when you turned around?",
+        "replies": [
+          {
+            "text": "Her bench was empty. I called after her about permission. That was the only thing I said to her.",
+            "change": {
+              "care": 2
+            },
+            "reason": "He can describe what he observed without guessing why she left."
+          }
+        ],
+        "after": "screen",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "referral",
+        "tool": "Repair",
+        "label": "If someone reads only the referral, what part of the lesson will they miss?",
+        "replies": [
+          {
+            "when": {
+              "tension": 3
+            },
+            "text": "That form only gives me two lines.",
+            "reason": "He is guarding his position. Try reflecting or giving him space.",
+            "change": {
+              "reyes.readiness": -2
+            }
+          },
+          {
+            "text": "It just says she walked out. I should add what I put on the screen and what happened next.",
+            "change": {
+              "record": true,
+              "ownership": 5
+            },
+            "reason": "He agrees to add his own observations. Check the record on Friday.",
+            "schedule": [
+              "recordCheck"
+            ]
+          }
+        ],
+        "after": "angle",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "tradition",
+        "tool": "Explore",
+        "label": "Where did this way of teaching come from?",
+        "replies": [
+          {
+            "text": "My old chemistry teacher kept a box of mistakes. I still remember when he pulled one of mine. I wanted to crawl under the bench.",
+            "change": {
+              "care": 2,
+              "reyes>you": 3
+            },
+            "reason": "His own experience gives you a way into the impact."
+          }
+        ],
+        "after": "",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "memory",
+        "tool": "Reflect",
+        "label": "You kept his idea. And you still remember what being the example felt like.",
+        "replies": [
+          {
+            "text": "That’s a little uncomfortable to hear. I remember the heat in my face better than the chemistry.",
+            "change": {
+              "reyes.readiness": 7,
+              "reyes>you": 3
+            },
+            "reason": "He is connecting a teaching habit to his own experience."
+          }
+        ],
+        "after": "tradition",
+        "kind": "reflect",
+        "next": "office"
+      },
+      {
+        "id": "aim",
+        "tool": "Reflect",
+        "label": "You want people to risk getting it wrong in front of each other.",
+        "replies": [
+          {
+            "text": "Yes. Half the class waits for somebody else to go first. I thought this would help.",
+            "change": {
+              "reyes.readiness": 5,
+              "reyes>you": 3
+            },
+            "reason": "You reflected his goal without endorsing the method."
+          }
+        ],
+        "after": "",
+        "kind": "reflect",
+        "next": "office"
+      },
+      {
+        "id": "privacy",
+        "tool": "Boundaries",
+        "label": "I’m keeping our hallway conversation private. Can we work from what you saw?",
+        "replies": [
+          {
+            "text": "Fair enough. I can tell you what was on my screen.",
+            "change": {
+              "voice": 3,
+              "reyes>you": 2
+            },
+            "reason": "The discussion can proceed without quoting Nia."
+          }
+        ],
+        "after": "",
+        "when": {
+          "breach": false
+        },
+        "kind": "support",
+        "next": "office"
+      },
+      {
+        "id": "gaze",
+        "tool": "Impact",
+        "label": "Look at the sheet as if you were sitting beside its author. What stands out?",
+        "replies": [
+          {
+            "when": {
+              "tension": 3
+            },
+            "text": "I covered the name. What else am I supposed to do?",
+            "reason": "He is guarding his position. Try reflecting or giving him space.",
+            "change": {
+              "reyes.readiness": -2
+            }
+          },
+          {
+            "text": "The tiny gears. I could pick that page out of a stack of fifty. Covering the name wasn’t enough.",
+            "change": {
+              "incident": true,
+              "ownership": 4,
+              "reyes.readiness": 4
+            },
+            "reason": "He recognizes an identifying feature himself."
+          }
+        ],
+        "after": "",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "eye",
+        "tool": "Reflect",
+        "label": "You covered the name, but the page still had a signature.",
+        "replies": [
+          {
+            "text": "I see it now. If I recognize that drawing, her friends probably did too.",
+            "change": {
+              "reyes.readiness": 5,
+              "care": 2
+            },
+            "reason": "He separates the protection he intended from the protection it provided."
+          }
+        ],
+        "after": "",
+        "when": {
+          "incident": true
+        },
+        "kind": "reflect",
+        "next": "office"
+      },
+      {
+        "id": "pattern",
+        "tool": "Explore",
+        "label": "Have other students ever asked about examples?",
+        "replies": [
+          {
+            "text": "Someone in fourth period asked if I could type them up. I told him that would take all night.",
+            "change": {
+              "pattern": true,
+              "care": 3
+            },
+            "reason": "A second concern opens a classroom question."
+          }
+        ],
+        "after": "",
+        "when": {
+          "pattern": false
+        },
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "other",
+        "tool": "Impact",
+        "label": "What might the quiet students have learned watching that?",
+        "replies": [
+          {
+            "when": {
+              "tension": 3
+            },
+            "text": "You’d have to ask them. I can’t read minds.",
+            "reason": "He is guarding his position. Try reflecting or giving him space.",
+            "change": {
+              "reyes.readiness": -2
+            }
+          },
+          {
+            "text": "That if you get stuck, keep the paper in your bag. Exactly what I don’t want.",
+            "change": {
+              "reyes.readiness": 5
+            },
+            "reason": "He considers students beyond this one incident."
+          }
+        ],
+        "after": "",
+        "when": {
+          "pattern": true
+        },
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "power",
+        "tool": "Power",
+        "label": "If you asked the whole class for permission, how easy would it be to say no?",
+        "replies": [
+          {
+            "text": "With me holding the grade book? Probably easier to say yes.",
+            "change": {
+              "care": 3
+            },
+            "reason": "You raised the power difference without repeating a private concern."
+          }
+        ],
+        "after": "",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "signal",
+        "tool": "Repair",
+        "label": "How could a student decline without an audience?",
+        "replies": [
+          {
+            "when": {
+              "tension": 3
+            },
+            "text": "I can’t spend half a period asking thirty people.",
+            "reason": "He is guarding his position. Try reflecting or giving him space.",
+            "change": {
+              "reyes.readiness": -2
+            }
+          },
+          {
+            "text": "I can use a private opt-in box. I’ll treat an empty box as a no.",
+            "change": {
+              "signal": true,
+              "voice": 4,
+              "ownership": 3
+            },
+            "reason": "A student need not publicly refuse."
+          }
+        ],
+        "after": "power",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "grades",
+        "tool": "Power",
+        "label": "How do students know a disagreement with you won’t affect their practical?",
+        "replies": [
+          {
+            "text": "I show them the rubric. I guess I’m still the one who applies it.",
+            "change": {
+              "care": 2
+            },
+            "reason": "You asked about a general classroom safeguard."
+          }
+        ],
+        "after": "",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "mark",
+        "tool": "Repair",
+        "label": "What might a student do if they were worried about that?",
+        "replies": [
+          {
+            "text": "I can offer a second reader using student numbers. I’ll make that available to everyone.",
+            "change": {
+              "rubric": true,
+              "ownership": 3
+            },
+            "reason": "He proposed a review route. Implementation is still unverified."
+          }
+        ],
+        "after": "grades",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "blunt",
+        "tool": "Challenge",
+        "label": "You humiliated her. Why didn’t you stop the class?",
+        "replies": [
+          {
+            "text": "I’m trying to explain what happened. Are you here to listen or write me up?",
+            "change": {
+              "reyes>you": -8,
+              "reyes.readiness": -7,
+              "care": -3
+            },
+            "reason": "A conclusion about intent can close down the conversation."
+          }
+        ],
+        "after": "",
+        "kind": "challenge",
+        "next": "office"
+      },
+      {
+        "id": "press",
+        "tool": "Challenge",
+        "label": "I still need you to admit you were wrong before we move on.",
+        "replies": [
+          {
+            "text": "Then we’re done for today. I’ll speak to you Friday.",
+            "change": {
+              "reyes>you": -7,
+              "reyes.readiness": -6
+            },
+            "reason": "He has withdrawn. Respect the close."
+          }
+        ],
+        "after": "blunt",
+        "kind": "stop",
+        "next": "office"
+      },
+      {
+        "id": "repair",
+        "tool": "Reflect",
+        "label": "I jumped to a conclusion. Can we go back to what you heard?",
+        "replies": [
+          {
+            "text": "Thank you. There was laughter. I couldn’t hear the words over the exhaust fan.",
+            "change": {
+              "heardRoom": true,
+              "reyes>you": 5,
+              "reyes.readiness": 5
+            },
+            "reason": "Acknowledging your assumption gave him space to clarify."
+          }
+        ],
+        "after": "blunt",
+        "kind": "reflect",
+        "next": "office"
+      },
+      {
+        "id": "sample",
+        "tool": "Repair",
+        "label": "Could you teach the same mistake with a problem you write yourself?",
+        "replies": [
+          {
+            "when": {
+              "tension": 3
+            },
+            "text": "Do you have time to write a new example for every lesson?",
+            "reason": "He is guarding his position. Try reflecting or giving him space.",
+            "change": {
+              "reyes.readiness": -2
+            }
+          },
+          {
+            "text": "Actually, I still have my first lab book. There are plenty of mistakes in there.",
+            "change": {
+              "sample": true,
+              "ownership": 4
+            },
+            "reason": "The teacher has a possible alternative. You can make it specific on Friday."
+          }
+        ],
+        "after": "",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "test",
+        "tool": "Repair",
+        "label": "Would you try one of those problems with me now?",
+        "replies": [
+          {
+            "text": "I wrote 0.5 grams when I meant kilograms. That’s a thousandfold error. It’s the same lesson.",
+            "change": {
+              "ownership": 3,
+              "reyes.readiness": 3
+            },
+            "reason": "He rehearsed a way to teach the concept without exposing anyone."
+          }
+        ],
+        "after": "",
+        "when": {
+          "sample": true
+        },
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "check",
+        "tool": "Accountability",
+        "label": "What will tell you whether the next lesson works for students?",
+        "replies": [
+          {
+            "text": "I’ll ask anonymously what helped and what made it harder to speak up. We can review it on Friday.",
+            "change": {
+              "tryAgain": true,
+              "ownership": 3
+            },
+            "reason": "He has proposed a way to listen to the class."
+          }
+        ],
+        "after": "",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "apology",
+        "tool": "Accountability",
+        "label": "If she doesn’t want a conversation, what’s still yours to do?",
+        "replies": [
+          {
+            "when": {
+              "tension": 3
+            },
+            "text": "How can I apologize if she won’t meet me?",
+            "reason": "He is guarding his position. Try reflecting or giving him space.",
+            "change": {
+              "reyes.readiness": -2
+            }
+          },
+          {
+            "text": "I can change my materials. I don’t need her to sit here and make me feel better.",
+            "change": {
+              "reyes.readiness": 6,
+              "ownership": 4
+            },
+            "reason": "Accountability can happen independently of a meeting."
+          }
+        ],
+        "after": "",
+        "kind": "ask",
+        "next": "office"
+      },
+      {
+        "id": "quiet",
+        "tool": "Listen",
+        "label": "Leave a little silence.",
+        "replies": [
+          {
+            "text": "He switches off the projector. “That room sounds different when you’re standing at the front.”",
+            "change": {
+              "reyes.readiness": 4,
+              "reyes>you": 2
+            },
+            "reason": "You let him use the pause."
+          }
+        ],
+        "after": "",
+        "kind": "pause",
+        "next": "office"
+      },
+      {
+        "id": "finish",
+        "tool": "Close",
+        "label": "Let’s stop here and look at the next lesson together on Friday.",
+        "replies": [
+          {
+            "text": "Friday works. I’ll bring my lesson plan.",
+            "change": {},
+            "reason": "The next step is a separate planning conversation."
+          }
+        ],
+        "after": "",
+        "kind": "close",
+        "next": "bench"
+      },
+      {
+        "id": "respect",
+        "tool": "Close",
+        "label": "I hear you. We’ll stop here.",
+        "replies": [
+          {
+            "text": "He puts the slide away and closes the folder.",
+            "change": {},
+            "reason": "The conversation ends on his terms."
+          }
+        ],
+        "after": "",
+        "kind": "close",
+        "next": "bench"
+      }
+    ]
+  }
+}

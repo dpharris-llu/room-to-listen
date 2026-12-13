@@ -1,0 +1,145 @@
+{
+  "table": {
+    "delay": 2,
+    "title": "Wednesday · lunch",
+    "results": [
+      {
+        "text": "June meets Val by the door. Brooks interrupts the humming before Val needs to signal.",
+        "change": {
+          "belonging": 4
+        },
+        "reason": "",
+        "when": {
+          "seat": true
+        }
+      },
+      {
+        "text": "Val eats in the library. She misses the vote on the yearbook cover.",
+        "change": {
+          "belonging": -4
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "reachCheck": {
+    "delay": 1,
+    "title": "What the advisers could verify",
+    "results": [
+      {
+        "text": "Students ask where to find “the tray video.” A new search starts during announcements.",
+        "change": {
+          "spark": true,
+          "belonging": -6
+        },
+        "reason": "",
+        "when": {
+          "privacy": true
+        }
+      },
+      {
+        "text": "The production and track admins confirm removals. Copies saved elsewhere remain possible.",
+        "change": {
+          "contained": true,
+          "repair": 7
+        },
+        "reason": "",
+        "when": {
+          "captain": true,
+          "keptList": true
+        }
+      },
+      {
+        "text": "The two group links are down. The advisers have not heard from everyone who saved a copy.",
+        "change": {
+          "repair": 2
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "east": {
+    "delay": 3,
+    "title": "East High replies",
+    "results": [
+      {
+        "text": "The group admin there removed the post. The school cannot confirm what was saved privately.",
+        "change": {
+          "checked": true,
+          "repair": 4
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "bus": {
+    "delay": 1,
+    "title": "Monday · on the team bus",
+    "results": [
+      {
+        "text": "A runner starts the tune. Malik uses the words he practiced and the co-captain backs him up.",
+        "change": {
+          "stood": true,
+          "belonging": 6,
+          "val>malik": 9
+        },
+        "reason": "",
+        "when": {
+          "rehearse": true
+        }
+      },
+      {
+        "text": "Malik gets the group post removed. He looks away when a teammate starts humming.",
+        "change": {
+          "repair": 2
+        },
+        "reason": "",
+        "when": {
+          "captain": true
+        }
+      },
+      {
+        "text": "The coach stops the song. Players still look to Malik to see if he laughs.",
+        "change": {
+          "belonging": -3
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "seatCheck": {
+    "delay": 3,
+    "title": "Thursday · lunch",
+    "results": [
+      {
+        "text": "Val and June bring the yearbook proofs back to their usual table. The adult checks in discreetly.",
+        "change": {
+          "return": true,
+          "belonging": 7
+        },
+        "reason": "",
+        "when": {
+          "ally": true
+        }
+      },
+      {
+        "text": "Malik cuts off the tune. Val and June return to the window table.",
+        "change": {
+          "return": true,
+          "belonging": 5
+        },
+        "reason": "",
+        "when": {
+          "stood": true
+        }
+      },
+      {
+        "text": "June and Val still eat outside. They have company but access to the lunchroom is unresolved.",
+        "change": {
+          "belonging": -2
+        },
+        "reason": ""
+      }
+    ]
+  }
+}

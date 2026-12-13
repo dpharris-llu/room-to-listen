@@ -1,0 +1,294 @@
+{
+  "hall": {
+    "day": 1,
+    "who": "nia",
+    "title": "By the lockers",
+    "context": "Monday, 9:12 a.m. You’re Harbor High’s restorative justice facilitator. Mr. Reyes sends a message. “Nia just walked out of chemistry. That’s unusual for her. Could you check in?” By the lockers, Nia wipes her eyes and looks up from her phone.",
+    "lines": [
+      {
+        "text": "Did he send you?"
+      }
+    ],
+    "coach": "What might Nia think you have the power to do?",
+    "choices": [
+      {
+        "tool": "Permission",
+        "label": "He asked me to check in. May I sit here?",
+        "next": "hall",
+        "replies": [
+          {
+            "text": "Okay. Just don’t stand over me.",
+            "change": {
+              "nia>you": 9,
+              "nia.readiness": 12,
+              "voice": 6
+            },
+            "reason": "She chose the terms of first contact."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Clarify",
+        "label": "He did. What happened just before you walked out?",
+        "next": "hall",
+        "replies": [
+          {
+            "text": "Did he tell you what he put on the screen?",
+            "change": {
+              "care": 3,
+              "nia.readiness": 4
+            },
+            "reason": "You learned where to look. She still wants to know whose account you heard."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "Give space",
+        "label": "Yes. I can come back in ten minutes if you’d like.",
+        "next": "hall",
+        "replies": [
+          {
+            "text": "Please. I’ll be right here.",
+            "change": {
+              "voice": 6,
+              "nia>you": 7,
+              "nia.readiness": 15
+            },
+            "reason": "You returned at the time you offered."
+          }
+        ],
+        "id": "c"
+      }
+    ],
+    "end": false
+  },
+  "return": {
+    "day": 2,
+    "who": "reyes",
+    "title": "A place at the bench",
+    "context": "Tuesday before class. Nia is outside the lab. Mr. Reyes has assigned the last station to a pair.",
+    "lines": [
+      {
+        "text": "I can squeeze her in. Should we talk first?"
+      }
+    ],
+    "coach": "Who controls access to the lesson?",
+    "choices": [
+      {
+        "tool": "Access",
+        "label": "Could she come straight in? You and I can talk at lunch.",
+        "next": "teacher",
+        "replies": [
+          {
+            "text": "I’ll get another set of goggles. See you at lunch.",
+            "change": {
+              "returned": true,
+              "belonging": 7,
+              "nia>reyes": 5
+            },
+            "reason": "The lesson stays available without a meeting."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Alternative",
+        "label": "Could you offer a separate make-up lab while we work this out?",
+        "next": "teacher",
+        "replies": [
+          {
+            "text": "I have a lunchtime slot. She’ll miss robotics if she takes it.",
+            "change": {
+              "belonging": -5
+            },
+            "reason": "The alternative carries a cost that falls on Nia."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "teacher": {
+    "day": 2,
+    "who": "reyes",
+    "title": "The example",
+    "context": "Tuesday, 12:05 p.m. The lab is empty. Mr. Reyes turns the projector on. A strip of paper covers the student’s name. “This is the exact slide I used.”",
+    "lines": [
+      {
+        "text": "I want them to see that mistakes are ordinary. I’ve taught this way for years."
+      }
+    ],
+    "coach": "Can you acknowledge the teaching goal while examining its effect?",
+    "choices": [
+      {
+        "tool": "Authorized disclosure",
+        "label": "Nia said I can tell you she was uncomfortable seeing her work up there. What might have identified it?",
+        "next": "office",
+        "replies": [
+          {
+            "text": "Those gears. I’d recognize them anywhere. I never thought about that.",
+            "change": {
+              "care": 7,
+              "reyes.readiness": 15,
+              "reyes>you": 8
+            },
+            "reason": "You stayed inside the permission she gave."
+          }
+        ],
+        "when": {
+          "permission": true
+        },
+        "id": "a"
+      },
+      {
+        "tool": "Inquiry",
+        "label": "Walk me through how students might recognize a paper.",
+        "next": "office",
+        "replies": [
+          {
+            "text": "Handwriting, I guess. Someone in fourth period asked about that once.",
+            "change": {
+              "pattern": true,
+              "care": 6,
+              "reyes.readiness": 11,
+              "reyes>you": 6
+            },
+            "reason": "Another student may have raised the issue. You protected Nia’s account."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "Impact",
+        "label": "I think you should know she was crying in the hallway.",
+        "next": "office",
+        "replies": [
+          {
+            "text": "I had no idea. I’ll ask if she’s feeling better.",
+            "change": {
+              "breach": true,
+              "voice": -12,
+              "reyes.readiness": 7
+            },
+            "reason": "Her tears were private. You could have discussed impact without disclosing them.",
+            "schedule": [
+              "privacy"
+            ]
+          }
+        ],
+        "id": "c"
+      },
+      {
+        "id": "d",
+        "tool": "Connection",
+        "label": "What do you hope a student learns when you put a mistake on the screen?",
+        "next": "office",
+        "replies": [
+          {
+            "text": "That the first answer doesn’t have to be perfect. I wish somebody had told me that at fifteen.",
+            "change": {
+              "reyes>you": 6,
+              "reyes.readiness": 6,
+              "care": 3
+            },
+            "reason": "You started with his purpose. There is still an impact to explore."
+          }
+        ]
+      }
+    ],
+    "end": false
+  },
+  "plan": {
+    "day": 5,
+    "who": "reyes",
+    "title": "Before the next lab",
+    "context": "Friday. The next mistake analysis is already on the calendar.",
+    "lines": [
+      {
+        "when": {
+          "sample": true
+        },
+        "text": "I brought that old lab book. How should I use it Monday?"
+      },
+      {
+        "when": {
+          "signal": true
+        },
+        "text": "I drafted a private opt-in. What should I do if nobody volunteers?"
+      },
+      {
+        "text": "What if I just take more care covering names?"
+      }
+    ],
+    "coach": "What would a student see you do differently next week?",
+    "choices": [
+      {
+        "id": "trial",
+        "tool": "Trial agreement",
+        "when": {
+          "sample": true
+        },
+        "label": "Use the example from your notebook on Monday. Ask the class privately what helped.",
+        "next": "check",
+        "replies": [
+          {
+            "text": "I’ll bring the notebook and leave an anonymous exit slip on every bench.",
+            "change": {
+              "specific": true,
+              "ownership": 6,
+              "reyes.readiness": 6
+            },
+            "schedule": [
+              "slides",
+              "feedback"
+            ],
+            "reason": "He committed to an example and a way to hear from students."
+          }
+        ]
+      },
+      {
+        "tool": "Specific agreement",
+        "label": "Could you use your own example on Monday and ask privately before using student work?",
+        "next": "check",
+        "replies": [
+          {
+            "text": "Yes. I’ll write a sample tonight.",
+            "change": {
+              "specific": true,
+              "ownership": 8,
+              "reyes.readiness": 8
+            },
+            "reason": "There is a concrete action to verify.",
+            "schedule": [
+              "slides"
+            ]
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Coaching",
+        "label": "Could you find a way to keep teaching from mistakes without singling anyone out?",
+        "next": "check",
+        "replies": [
+          {
+            "text": "I’ll think about it over the weekend.",
+            "change": {
+              "ownership": 2,
+              "reyes>you": 4
+            },
+            "reason": "He has discretion. Nobody has agreed on a particular change yet.",
+            "schedule": [
+              "slides"
+            ]
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  }
+}

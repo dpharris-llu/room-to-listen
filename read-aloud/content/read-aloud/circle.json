@@ -1,0 +1,355 @@
+{
+  "prep": {
+    "day": 11,
+    "who": "val",
+    "title": "An open invitation",
+    "context": "A separate opportunity arises. The chemistry class has a regular community circle tomorrow. Val, the peer keeper, asks for help. You’ll keep Nia’s case private. Anyone can choose a parallel quiet activity.",
+    "lines": [
+      {
+        "text": "We have twenty minutes. What would make it easier for people to try something hard in front of each other?"
+      }
+    ],
+    "coach": "What does a community need before harm happens? Can this be useful even if Nia stays away?",
+    "choices": [
+      {
+        "label": "Invite students to shape a circle about trying things we haven’t mastered.",
+        "tool": "Community building",
+        "next": "opening",
+        "replies": [
+          {
+            "text": "I’ll collect anonymous prompts. No one needs to tell a personal story.",
+            "change": {
+              "shared": true,
+              "voice": 5,
+              "val>you": 5
+            },
+            "reason": "The community can work on its own needs independently of the case."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "label": "Let’s plan a circle about how we respond when a classmate gets stuck.",
+        "tool": "Classroom agreements",
+        "next": "opening",
+        "replies": [
+          {
+            "text": "I can bring a made-up lab problem so nobody has to use a real incident.",
+            "change": {
+              "care": 3
+            },
+            "reason": "A focused practice round can lead to an agreement."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "label": "We haven’t prepared together yet. Let’s keep tomorrow’s usual check-in and plan a longer one later.",
+        "tool": "Defer facilitation",
+        "next": "quietGroup",
+        "replies": [
+          {
+            "text": "I’ll lead our usual check-in. Come help me plan next Thursday.",
+            "change": {
+              "val>you": 3,
+              "pauseCircle": true
+            },
+            "reason": "You can defer this opportunity without delaying individual repair."
+          }
+        ],
+        "id": "c"
+      }
+    ]
+  },
+  "opening": {
+    "day": 12,
+    "who": "val",
+    "title": "Make room",
+    "context": "Wednesday. Desks are pushed back. Mr. Reyes joins as a participant. Six students choose quiet work next door. Nia joins the circle by choice. Val places a brass gear from the robotics bin in the center.",
+    "lines": [
+      {
+        "text": "We’ll pass the gear clockwise. Speak when you hold it, listen when you don’t. You can pass or step out. What else do we need?"
+      }
+    ],
+    "coach": "Who has a say in the agreements? Explain privacy limits before asking anyone to share.",
+    "choices": [
+      {
+        "label": "Invite additions. Ask what people need if someone laughs or interrupts.",
+        "tool": "Shared agreements",
+        "next": "firstRound",
+        "replies": [
+          {
+            "text": "We agreed to pause when someone signals, keep stories private within safety limits, and speak for ourselves.",
+            "change": {
+              "circle": true,
+              "shared": true,
+              "voice": 4
+            },
+            "reason": "Everyone can question the process. The gear marks whose turn it is."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "label": "Offer the usual agreements and check that everyone can work with them.",
+        "tool": "Opening ritual",
+        "next": "firstRound",
+        "replies": [
+          {
+            "text": "The group accepts listening, passing and privacy within safety limits. I’ll model the first round.",
+            "change": {
+              "circle": true,
+              "belonging": 2
+            },
+            "reason": "Familiar agreements leave more time for practice."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "holder": "val"
+  },
+  "pass": {
+    "day": 12,
+    "who": "nia",
+    "title": "A turn to pass",
+    "context": "Nia takes the gear, looks around and holds it out to Eli.",
+    "lines": [
+      {
+        "text": "Pass."
+      }
+    ],
+    "coach": "How much attention does a pass need?",
+    "choices": [
+      {
+        "label": "Let the gear move on. Keep listening.",
+        "tool": "Honor a pass",
+        "next": "elisturn",
+        "replies": [
+          {
+            "text": "Thanks.",
+            "change": {
+              "pass": true,
+              "voice": 6,
+              "nia>you": 4
+            },
+            "reason": "Eli takes the gear. “I still can’t get the sound right on the morning news.” The round continues."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "label": "Ask whether she’d like the group to come back to her later.",
+        "tool": "Check preference",
+        "next": "elisturn",
+        "replies": [
+          {
+            "text": "I’ll ask if I want another turn. Can we just keep going?",
+            "change": {
+              "voice": -3,
+              "nia>you": -3
+            },
+            "reason": "A public follow-up put the spotlight back on her. You accept her answer and move on."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "holder": "nia"
+  },
+  "interrupt": {
+    "day": 12,
+    "who": "eli",
+    "title": "Who holds the gear?",
+    "context": "Second round. Val asks what helps when a new skill goes wrong. A quiet student holds the gear and begins, “I wish people would give me a second…” Eli cuts in.",
+    "lines": [
+      {
+        "text": "But sometimes you can tell they want help!"
+      }
+    ],
+    "coach": "Can you protect the speaker’s turn while keeping Eli in the community?",
+    "choices": [
+      {
+        "label": "Signal a pause. “Eli, hold that thought until the gear comes around.” Invite the speaker to continue or pass.",
+        "tool": "Restore the round",
+        "next": "restore",
+        "replies": [
+          {
+            "text": "Okay. When it gets to me, I’ll ask how to tell when help is wanted.",
+            "change": {
+              "round": true,
+              "belonging": 5,
+              "eli>you": 4
+            },
+            "reason": "The speaker finishes. Everyone receives a turn before discussion."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "label": "Ask the speaker if they want to hear Eli’s suggestion now.",
+        "tool": "Check impact",
+        "next": "restore",
+        "replies": [
+          {
+            "text": "They shrugged. I thought that meant yes, but they stopped talking.",
+            "change": {
+              "voice": -3,
+              "belonging": -2
+            },
+            "reason": "The original speaker had to manage the interruption. Val restores the passing order."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "holder": "peer"
+  },
+  "practice": {
+    "day": 12,
+    "who": "val",
+    "title": "Practice the response",
+    "context": "You have eight minutes. The gear returns to Val. She holds up a fictional worksheet. Someone has confused grams and kilograms.",
+    "lines": [
+      {
+        "text": "What would we want to hear if this were our work?"
+      }
+    ],
+    "coach": "Can the group try out its values before agreeing to them?",
+    "choices": [
+      {
+        "label": "Pass the gear. Invite a helpful sentence, or a pass. Let the teacher speak last.",
+        "tool": "Practice round",
+        "next": "agreement",
+        "replies": [
+          {
+            "text": "“Want a hint or a minute?” gets a lot of nods. Mr. Reyes says he could ask that too.",
+            "change": {
+              "example": true,
+              "care": 5,
+              "belonging": 4
+            },
+            "reason": "Students rehearse language before an adult supplies an answer."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "label": "Ask Mr. Reyes to model feedback. Invite everyone else to adapt it in turn.",
+        "tool": "Modeling",
+        "next": "agreement",
+        "replies": [
+          {
+            "text": "He says, “Check the units.” Several people repeat it. One says, “I’d rather be asked first.”",
+            "change": {
+              "example": true,
+              "care": 3
+            },
+            "reason": "The model helped people start. It also shaped which answers they offered."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "holder": "val"
+  },
+  "agreement": {
+    "day": 12,
+    "who": "reyes",
+    "title": "What can we live with?",
+    "context": "A student proposes “Ask before helping.” Another worries that waiting too long could leave a partner stuck.",
+    "lines": [
+      {
+        "text": "Can we put a rule on the wall before the bell?"
+      }
+    ],
+    "coach": "What would give the quieter voices a way to disagree?",
+    "choices": [
+      {
+        "label": "Try “Offer a hint or time to think.” Check privately for objections, revise together and set a Friday review.",
+        "tool": "Consent check",
+        "next": "close",
+        "replies": [
+          {
+            "text": "They added a hand signal for “give me a minute.” We can try both tomorrow.",
+            "change": {
+              "agreement": true,
+              "ownership": 6,
+              "voice": 4
+            },
+            "reason": "Students shaped a reversible trial with a review date."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "label": "Invite a final round on what remains unresolved. Hold off on a rule.",
+        "tool": "Keep questions open",
+        "next": "close",
+        "replies": [
+          {
+            "text": "Several want more time. I’ll bring both suggestions to Friday’s lab.",
+            "change": {
+              "care": 4
+            },
+            "reason": "The group leaves with an open question instead of manufactured consensus."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "holder": "reyes"
+  },
+  "close": {
+    "day": 12,
+    "who": "val",
+    "title": "Return the gear",
+    "context": "Two minutes remain. Nobody has been asked to explain what happened in chemistry.",
+    "lines": [
+      {
+        "text": "How do we close?"
+      }
+    ],
+    "coach": "Whose voices will you look for after the circle?",
+    "choices": [
+      {
+        "label": "Invite a closing word or a pass. Ask Val to gather private feedback after tomorrow’s lab.",
+        "tool": "Closing round",
+        "next": "school",
+        "replies": [
+          {
+            "text": "The gear comes home. I’ll also invite feedback from students who chose quiet work.",
+            "change": {
+              "val>you": 5,
+              "belonging": 3
+            },
+            "reason": "A closing round gives everyone a final turn. The next check includes people outside the circle.",
+            "schedule": [
+              "circleCheck"
+            ]
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "label": "Summarize what you heard and leave a minute for anonymous exit slips.",
+        "tool": "Written checkout",
+        "next": "school",
+        "replies": [
+          {
+            "text": "Two people who passed wrote suggestions. I’ll bring them back Friday.",
+            "change": {
+              "voice": 4
+            },
+            "reason": "Writing offers another way to contribute.",
+            "schedule": [
+              "circleCheck"
+            ]
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "holder": "val"
+  }
+}

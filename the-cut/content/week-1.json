@@ -1,0 +1,877 @@
+{
+  "paper": {
+    "day": 1,
+    "who": "val",
+    "title": "The Cut",
+    "context": "Monday, 12:18 p.m. You’re Harbor High’s restorative justice facilitator. On Friday, a student dropped a tray in the cafeteria. A six-second clip of the spill is circulating in slow motion, set to music. The school has started removal requests. Val, the yearbook editor, appears at your door holding a folded photo.",
+    "lines": [
+      {
+        "text": "Before you ask, I’m the girl in the video. And no, I don’t want to see it again."
+      }
+    ],
+    "coach": "What does she need to know about your role before you ask for her account?",
+    "choices": [
+      {
+        "tool": "Permission",
+        "label": "We can leave the video closed. Would you like the door open or shut?",
+        "next": "valTalk",
+        "replies": [
+          {
+            "text": "Open a crack. June’s out there. I’ll wave if I need her.",
+            "change": {
+              "val>you": 7,
+              "voice": 4
+            },
+            "reason": "She chooses the setting and keeps a friend close."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Practical help",
+        "label": "We’re already working on removal. What matters most in the next hour?",
+        "next": "valTalk",
+        "replies": [
+          {
+            "text": "The bell. Everyone will be in the hall at once.",
+            "change": {
+              "care": 4,
+              "val>you": 3
+            },
+            "reason": "She is anticipating a second audience."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "valTalk": {
+    "day": 1,
+    "who": "val",
+    "title": "Six seconds",
+    "context": "Val smooths the bent corner of the photograph. June waits within sight. You check that Val has time before continuing.",
+    "lines": [
+      {
+        "text": "The weird part is I was taking pictures too. That’s why I was in the aisle."
+      }
+    ],
+    "coach": "Would knowing every detail help her? Ask about the part of the day she wants back.",
+    "choices": [
+      {
+        "id": "frame",
+        "tool": "Connect",
+        "label": "I’ll keep your account private unless someone’s safety requires help. We’ll agree what else can leave this room. You can stop anytime.",
+        "short": "Okay. Who else gets to hear this?",
+        "full": "Good. I’ve already had to explain it twice.",
+        "change": {
+          "voice": 3
+        },
+        "after": "",
+        "kind": "support",
+        "needsTrust": false
+      },
+      {
+        "id": "start",
+        "tool": "Explore",
+        "label": "What was happening before the clip starts?",
+        "short": "We were doing yearbook pictures.",
+        "full": "I was getting a group shot. A freshman knocked his drink over, so I grabbed his tray. The clip starts after that.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "photo",
+        "tool": "Explore",
+        "label": "What’s in the print you’re holding?",
+        "short": "The picture I took before it happened.",
+        "full": "The freshman smiling with his brother. He hates being photographed. He finally agreed to one.",
+        "change": {},
+        "after": "start",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "crop",
+        "tool": "Reflect",
+        "label": "A lot can disappear when someone chooses where a video begins.",
+        "short": "Exactly. Please don’t show the rest either.",
+        "full": "People keep saying the first part would clear me. Then the freshman would be the joke. Leave him out of it.",
+        "change": {
+          "crop": true
+        },
+        "after": "start",
+        "kind": "reflect",
+        "needsTrust": false
+      },
+      {
+        "id": "media",
+        "tool": "Explore",
+        "label": "How did you learn it was going around?",
+        "short": "June texted me three question marks.",
+        "full": "June said, “Don’t open the team chat.” I thought I’d missed a deadline.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "music",
+        "tool": "Impact",
+        "label": "What follows you when the phones are away?",
+        "short": "People hum the song.",
+        "full": "They wait until I’m holding something. Then someone hums the first three notes.",
+        "change": {
+          "sound": true
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "lunch",
+        "tool": "Impact",
+        "label": "What happens when you hear those notes?",
+        "short": "I put down whatever I’m carrying.",
+        "full": "I put my food down. Today I went back through the line twice for the same apple.",
+        "change": {},
+        "after": "music",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "weight",
+        "tool": "Reflect",
+        "label": "Even carrying lunch takes planning now. Is that close?",
+        "short": "Yes. I hate that.",
+        "full": "I’m thinking about my hands the whole time. I used to just think about fries.",
+        "change": {},
+        "after": "lunch",
+        "kind": "reflect",
+        "needsTrust": false
+      },
+      {
+        "id": "friend",
+        "tool": "People",
+        "label": "Who would you like to have with you tomorrow?",
+        "short": "June, if she wants.",
+        "full": "June. She can change the subject faster than anyone I know.",
+        "change": {
+          "friend": true
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "team",
+        "tool": "People",
+        "label": "What is it like being the person who usually holds the camera?",
+        "short": "I know who hates school photos.",
+        "full": "I keep a list of people who don’t want pictures. I thought everybody did that.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "eli",
+        "tool": "People",
+        "label": "What do you know about who recorded it?",
+        "short": "I saw Eli with the camera.",
+        "full": "Eli and I share the equipment locker. I taught him to use that lens.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "trust",
+        "tool": "Reflect",
+        "label": "There’s a relationship here that people watching the clip can’t see.",
+        "short": "We worked together.",
+        "full": "I put him up for editor next year. I haven’t told him yet.",
+        "change": {},
+        "after": "eli",
+        "kind": "reflect",
+        "needsTrust": false
+      },
+      {
+        "id": "need",
+        "tool": "Needs",
+        "label": "What would a decent lunch tomorrow look like?",
+        "short": "My usual table. No announcement.",
+        "full": "I want to walk in late with June and argue about the yearbook cover.",
+        "change": {
+          "plan": true
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "signal",
+        "tool": "Needs",
+        "label": "How could you ask for help without calling attention to yourself?",
+        "short": "I could turn my press badge around.",
+        "full": "If I flip my badge, someone could walk over and ask about the camera order.",
+        "change": {
+          "signal": true
+        },
+        "after": "need",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "update",
+        "tool": "Needs",
+        "label": "Do you want every update, or just one when something changes?",
+        "short": "Only when it changes.",
+        "full": "One update at the end of the day. Please don’t send screenshots.",
+        "change": {
+          "boundary": true
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "share",
+        "tool": "Permission",
+        "label": "May I tell Eli that people are humming the tune, without saying who told me?",
+        "short": "No. I’ll decide later.",
+        "full": "Just that people hum it. Don’t tell him what I do when it happens.",
+        "change": {
+          "allow": true,
+          "voice": 3
+        },
+        "after": "music",
+        "kind": "support",
+        "needsTrust": true
+      },
+      {
+        "id": "press",
+        "tool": "Explore",
+        "label": "Can we watch it together so I get the sequence right?",
+        "short": "I said no.",
+        "full": "You heard me say I didn’t want to see it.",
+        "change": {
+          "voice": -5
+        },
+        "after": "",
+        "kind": "push",
+        "needsTrust": false
+      },
+      {
+        "id": "again",
+        "tool": "Explore",
+        "label": "Even if we turn off the sound?",
+        "short": "Stop.",
+        "full": "I’m not watching it.",
+        "change": {},
+        "after": "press",
+        "kind": "stop",
+        "needsTrust": false
+      },
+      {
+        "id": "own",
+        "tool": "Reflect",
+        "label": "I heard your boundary and asked anyway. I’m sorry. The screen stays off.",
+        "short": "Okay.",
+        "full": "I needed to hear that.",
+        "change": {
+          "ownership": 3
+        },
+        "after": "press",
+        "kind": "reflect",
+        "needsTrust": false
+      }
+    ],
+    "end": false,
+    "talk": true,
+    "next": "lunchPlan",
+    "stop": "I’m done. June’s waiting. Please don’t follow me out.",
+    "pause": "You can hear that tune through the wall. It’s the first three notes.",
+    "close": "Thanks. I’m going to find June."
+  },
+  "lunchPlan": {
+    "day": 1,
+    "who": "brooks",
+    "title": "The next bell",
+    "context": "Brooks has asked staff to interrupt teasing. She wants a plan for tomorrow’s lunch.",
+    "lines": [
+      {
+        "text": "The library has an empty room. Or we could put another adult near the cafeteria line."
+      }
+    ],
+    "coach": "Whose routine changes with each solution?",
+    "choices": [
+      {
+        "tool": "Ordinary access",
+        "label": "Offer both spaces. Keep her usual table available and ask a familiar adult to circulate.",
+        "next": "camera",
+        "replies": [
+          {
+            "text": "I’ll cover the line myself. She can change her mind.",
+            "change": {
+              "seat": true,
+              "belonging": 4
+            },
+            "reason": "Support can move with her.",
+            "schedule": [
+              "table"
+            ]
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Quiet space",
+        "label": "Reserve the library and send a lunch pass.",
+        "next": "camera",
+        "replies": [
+          {
+            "text": "I’ll put her name on the pass. She can still eat in the cafeteria.",
+            "change": {
+              "voice": 1
+            },
+            "reason": "The quiet option leaves the lunch line unchanged.",
+            "schedule": [
+              "table"
+            ]
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "camera": {
+    "day": 2,
+    "who": "eli",
+    "title": "The camera log",
+    "context": "Tuesday. The equipment log shows Eli checked out camera three. He asks to speak privately in the editing booth.",
+    "lines": [
+      {
+        "text": "I filmed lunch for the news. I didn’t add the music. You can ask anybody."
+      }
+    ],
+    "coach": "Which decisions belonged to the person behind the lens?",
+    "choices": [
+      {
+        "tool": "Map decisions",
+        "label": "Let’s take the recording, the first send and the edit one at a time.",
+        "next": "eliTalk",
+        "replies": [
+          {
+            "text": "Okay. The camera was already running.",
+            "change": {
+              "care": 3,
+              "eli>you": 5
+            },
+            "reason": "You leave room for more than one person to be accountable."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Boundary",
+        "label": "Keep the clip out of the news. Can we talk about what has already gone out?",
+        "next": "eliTalk",
+        "replies": [
+          {
+            "text": "I pulled the whole segment. I don’t know who has copies.",
+            "change": {
+              "ownership": 2
+            },
+            "reason": "Canceling broadcast addresses one audience."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "eliTalk": {
+    "day": 2,
+    "who": "eli",
+    "title": "The first send",
+    "context": "Eli points to an empty space on the editing timeline.",
+    "lines": [
+      {
+        "text": "It was supposed to be ten seconds of cafeteria noise. For the bit about the new lunch menu."
+      }
+    ],
+    "coach": "Can he account for the first send without having to take responsibility for every later edit?",
+    "choices": [
+      {
+        "id": "frame",
+        "tool": "Connect",
+        "label": "You can pause anytime. What are you worried I’ve already decided?",
+        "short": "That I made the remix.",
+        "full": "That I set her up for it. She taught me half of what I know.",
+        "change": {},
+        "after": "",
+        "kind": "support",
+        "needsTrust": false
+      },
+      {
+        "id": "start",
+        "tool": "Explore",
+        "label": "What did you do when the tray fell?",
+        "short": "I kept rolling.",
+        "full": "I followed the tray down with the lens. I remember being proud I kept it in focus.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "cut",
+        "tool": "Explore",
+        "label": "When did you first have a choice about keeping it?",
+        "short": "When I got back here.",
+        "full": "At the camera. I played it back and put a star on it. I wanted to show someone.",
+        "change": {},
+        "after": "start",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "send",
+        "tool": "Explore",
+        "label": "Who got a copy directly from you?",
+        "short": "Our production chat.",
+        "full": "Six people in production. I wrote “watch the last bit.”",
+        "change": {
+          "crew": true
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "list",
+        "tool": "Repair",
+        "label": "Could you check with those six without sending another copy?",
+        "short": "I can message each of them.",
+        "full": "I’ll ask who forwarded it and ask them to remove it. I can give the adviser a count.",
+        "change": {
+          "keptList": true
+        },
+        "after": "send",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "share",
+        "tool": "Impact",
+        "label": "What changed when you picked out the last few seconds?",
+        "short": "It looked like she just fell.",
+        "full": "I practically told them where to laugh. They didn’t see her helping that kid.",
+        "change": {},
+        "after": "cut",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "val",
+        "tool": "People",
+        "label": "How do you and Val usually work together?",
+        "short": "We share a locker.",
+        "full": "She lets me borrow her good mic. I’m supposed to shoot portraits with her Friday.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "reflect",
+        "tool": "Reflect",
+        "label": "You can be proud of the camera work and wish you had put it down.",
+        "short": "Both. Yeah.",
+        "full": "I hate that the first thing I thought about was focus.",
+        "change": {},
+        "after": "start",
+        "kind": "reflect",
+        "needsTrust": false
+      },
+      {
+        "id": "sound",
+        "tool": "Impact",
+        "label": "I have permission to say people are humming the music. What could that mean at lunch?",
+        "short": "The clip keeps playing even without a screen.",
+        "full": "She could hear it again any time she goes back in there.",
+        "change": {
+          "care": 3
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false,
+        "when": {
+          "allow": true
+        }
+      },
+      {
+        "id": "own",
+        "tool": "Accountability",
+        "label": "What part would you still own if we never identified the editor?",
+        "short": "Sending it. That was me.",
+        "full": "I kept the camera on her. I picked the audience. I sent it.",
+        "change": {
+          "own": true,
+          "ownership": 5
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "repair",
+        "tool": "Repair",
+        "label": "What can you do without asking her for anything?",
+        "short": "Correct what I wrote.",
+        "full": "I can go back to the same six and say I shouldn’t have sent it.",
+        "change": {},
+        "after": "own",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "urge",
+        "tool": "Challenge",
+        "label": "Can you make her forgive you on the morning news?",
+        "short": "Is that really her call if we’re live?",
+        "full": "I’d be putting her on camera again.",
+        "change": {
+          "voice": -4
+        },
+        "after": "",
+        "kind": "push",
+        "needsTrust": false
+      },
+      {
+        "id": "talk",
+        "tool": "Reflect",
+        "label": "You’re worried an apology could become another performance.",
+        "short": "Exactly.",
+        "full": "I can talk to the people I sent it to without dragging her into the studio.",
+        "change": {},
+        "after": "urge",
+        "kind": "reflect",
+        "needsTrust": false
+      }
+    ],
+    "end": false,
+    "talk": true,
+    "next": "trace",
+    "stop": "I need to stop. I’ll leave the camera here.",
+    "pause": "I keep looking at the gap where that clip was.",
+    "close": "I’ll leave the camera with the adviser."
+  },
+  "trace": {
+    "day": 3,
+    "who": "nia",
+    "title": "The copy nobody posted",
+    "context": "Wednesday. Nia runs the club’s shared folder. She comes to your office with a list of filenames, without bringing the clip.",
+    "lines": [
+      {
+        "text": "I removed the link. Somebody asked why it still plays on their bus ride home."
+      }
+    ],
+    "coach": "How much evidence is enough to act without asking another student to view the clip?",
+    "choices": [
+      {
+        "tool": "Map the reach",
+        "label": "Ask for a list of destinations and confirmation from group admins. No playback.",
+        "next": "track",
+        "replies": [
+          {
+            "text": "I’ll mark what’s confirmed and leave the rest blank. One went to track.",
+            "change": {
+              "source": true,
+              "care": 4
+            },
+            "reason": "You distinguish a disabled link from a saved copy."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Limit exposure",
+        "label": "Have the adviser handle the folder. Thank Nia and let her step back.",
+        "next": "track",
+        "replies": [
+          {
+            "text": "Okay. The track captain already asked for help with their chat.",
+            "change": {
+              "voice": 3
+            },
+            "reason": "She does not have to manage the response."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "track": {
+    "day": 4,
+    "who": "malik",
+    "title": "Fourteen laughing faces",
+    "context": "Thursday. Malik, the track captain, brings a phone with the screen turned down.",
+    "lines": [
+      {
+        "text": "I put the music on it. Fourteen people hit the laughing face before the bus left school."
+      }
+    ],
+    "coach": "What does the captain’s reaction give others permission to do?",
+    "choices": [
+      {
+        "tool": "Listen",
+        "label": "What were you hoping would happen on that bus?",
+        "next": "malikTalk",
+        "replies": [
+          {
+            "text": "We lost the relay by a hundredth. Nobody was talking.",
+            "change": {
+              "care": 3,
+              "malik>you": 5
+            },
+            "reason": "You learn what the edit did for the group."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Accountability",
+        "label": "Let’s start with who received your version.",
+        "next": "malikTalk",
+        "replies": [
+          {
+            "text": "The team. Coaches aren’t in that chat.",
+            "change": {
+              "track": true
+            },
+            "reason": "The captain knows how to reach that audience."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "malikTalk": {
+    "day": 4,
+    "who": "malik",
+    "title": "The captain’s phone",
+    "context": "The bus has gone. Malik keeps turning the phone in his hands.",
+    "lines": [
+      {
+        "text": "I took mine down. I can’t take theirs down."
+      }
+    ],
+    "coach": "How can he use the same influence that gave the edit its reach?",
+    "choices": [
+      {
+        "id": "frame",
+        "tool": "Connect",
+        "label": "Before we start, how much time do you have?",
+        "short": "A few minutes.",
+        "full": "I can give you until practice. Then I pick my sister up.",
+        "change": {},
+        "after": "",
+        "kind": "support",
+        "needsTrust": false
+      },
+      {
+        "id": "start",
+        "tool": "Explore",
+        "label": "Walk me through the edit.",
+        "short": "I put the beat on the crash.",
+        "full": "I slowed it down twice and timed the beat to the tray hitting the floor.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "group",
+        "tool": "Explore",
+        "label": "How did the clip get to the team?",
+        "short": "I shared it in the team chat.",
+        "full": "My cousin sent me the raw clip. I sent my version to the runners.",
+        "change": {
+          "track": true
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "power",
+        "tool": "Impact",
+        "label": "How might a freshman read a joke from the captain?",
+        "short": "Like they have to laugh.",
+        "full": "I pick who sits up front. They’d probably laugh even if they hated it.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "mirror",
+        "tool": "Reflect",
+        "label": "You were trying to change the mood of the bus. Somebody outside the bus paid for it.",
+        "short": "That’s fair.",
+        "full": "We had a bad race. She had a bad week.",
+        "change": {},
+        "after": "start",
+        "kind": "reflect",
+        "needsTrust": false
+      },
+      {
+        "id": "relay",
+        "tool": "People",
+        "label": "Who could help you change what happens on the next ride?",
+        "short": "My co-captain.",
+        "full": "The anchor. Everybody listens to him, especially me.",
+        "change": {},
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "ask",
+        "tool": "Repair",
+        "label": "Would you use that same chat to correct the post and request removal?",
+        "short": "I can do that.",
+        "full": "I’ll pin the request. I can ask for private replies instead of reactions.",
+        "change": {
+          "captain": true,
+          "ownership": 4
+        },
+        "after": "",
+        "kind": "ask",
+        "needsTrust": false
+      },
+      {
+        "id": "try",
+        "tool": "Repair",
+        "label": "I’m a teammate. “Come on, Mal. It’s just a song.” What do you say?",
+        "short": "“I made the edit. I’m asking you to stop.”",
+        "full": "“I made that track the joke. It’s on me to change it. Leave her alone.”",
+        "change": {
+          "rehearse": true
+        },
+        "after": "ask",
+        "kind": "support",
+        "needsTrust": false
+      },
+      {
+        "id": "public",
+        "tool": "Challenge",
+        "label": "What if we play it at practice and have everyone explain why they laughed?",
+        "short": "Then the coach sees it too.",
+        "full": "You’d be giving it another audience.",
+        "change": {
+          "voice": -5
+        },
+        "after": "",
+        "kind": "push",
+        "needsTrust": false
+      },
+      {
+        "id": "undo",
+        "tool": "Reflect",
+        "label": "You’re right. We can ask the group to act without showing it.",
+        "short": "Okay.",
+        "full": "I can talk to them before we get on the bus.",
+        "change": {},
+        "after": "public",
+        "kind": "reflect",
+        "needsTrust": false
+      }
+    ],
+    "end": false,
+    "talk": true,
+    "next": "reach",
+    "stop": "I need to go. My sister’s waiting at practice.",
+    "pause": "One of the freshmen copied my caption word for word.",
+    "close": "I’ll talk to the coach before the next bus ride."
+  },
+  "reach": {
+    "day": 5,
+    "who": "brooks",
+    "title": "The Friday announcement",
+    "context": "The school has asked known hosts to take the clip down. Brooks has an open slot in the morning broadcast.",
+    "lines": [
+      {
+        "text": "Do I use it? I don’t want students thinking we’ve ignored this."
+      }
+    ],
+    "coach": "Who will hear about the clip for the first time?",
+    "choices": [
+      {
+        "tool": "Targeted outreach",
+        "label": "Contact known groups privately and follow up with the advisers.",
+        "next": "monday",
+        "replies": [
+          {
+            "text": "I’ll ask both advisers to confirm what they can verify.",
+            "change": {
+              "small": true,
+              "voice": 3
+            },
+            "reason": "A smaller audience limits new exposure.",
+            "schedule": [
+              "reachCheck"
+            ]
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "General reminder",
+        "label": "Use the broadcast to explain how to report unwanted footage. Leave out the incident.",
+        "next": "monday",
+        "replies": [
+          {
+            "text": "I’ll use an example from sports photography.",
+            "change": {
+              "notice": true,
+              "care": 2
+            },
+            "reason": "This offers help to students outside the known groups.",
+            "schedule": [
+              "reachCheck"
+            ]
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "Public appeal",
+        "label": "Describe the cafeteria incident without naming Val. Ask everyone to delete it.",
+        "next": "monday",
+        "replies": [
+          {
+            "text": "I’ll ask them not to watch the tray video.",
+            "change": {
+              "privacy": true,
+              "voice": -7
+            },
+            "reason": "A description can identify someone as surely as a name.",
+            "schedule": [
+              "reachCheck"
+            ]
+          }
+        ],
+        "id": "c"
+      }
+    ],
+    "end": false
+  }
+}

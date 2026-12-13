@@ -1,0 +1,35 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const html=fs.readFileSync('index.html','utf8')
+const js=html.split('<script>')[1].split('</script>')[0]
+function boot(saved={},offline=false){
+ let click
+ const nodes={}
+ const context=vm.createContext({document:{querySelector:k=>nodes[k]??={focus(){},showModal(){},close(){}},addEventListener:(k,f)=>{assert(!click);click=f}},window:{scrollTo(){}},localStorage:{getItem:k=>saved[k],setItem(k,v){if(offline)throw Error();saved[k]=v}}})
+ vm.runInContext(js,context)
+ return {see:()=>nodes['#stage'].innerHTML,hit:(a,menu)=>click({target:{closest:()=>({dataset:{a,menu}})}}),menu:i=>click({target:{closest:()=>({dataset:{menu:String(i)}})}}),status:i=>vm.runInContext('controllers['+i+'].progress()',context)}
+}
+for(const blocked of [false,true]){
+ const saved={}
+ let u=boot(saved,blocked)
+ assert(u.see().includes('Read Aloud')&&u.see().includes('The Cut'))
+ for(let i=0;i<2;i++){
+  u.menu(i);u.hit('pick-a');u.menu('home')
+ }
+ assert.equal(u.see().match(/Continue case →/g).length,2)
+ if(!blocked)u=boot(saved)
+ u.menu(0);assert(u.see().includes('transcript'))
+ u.hit('restart');u.hit('reset');u.menu('home')
+ assert(!u.status(0).started&&u.status(1).started)
+ u.menu(1);assert(u.see().includes('Continue ·'))
+}
+const saved={},ui=boot(saved)
+for(let i=0;i<2;i++){
+ ui.menu(i)
+ for(let step=0;step<110&&!ui.status(i).done;step++){
+  const id=ui.see().match(/data-a="(pick-[^"]+|go)"/)?.[1]
+  assert(id);ui.hit(id)
+ }
+ assert(ui.status(i).done);ui.menu('home')
+}
+assert(boot(saved).see().includes('2 of 2 complete'))
+console.log('Both cases completed. Menu, save isolation, restart, reload and storage fallback passed.')

@@ -1,0 +1,257 @@
+{
+  "privacy": {
+    "title": "A private detail travels",
+    "delay": 3,
+    "results": [
+      {
+        "text": "Mr. Reyes asks Nia whether she stopped crying. She now knows you told him.",
+        "change": {
+          "nia>you": -22,
+          "nia.readiness": -12,
+          "voice": -5
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "slides": {
+    "title": "Monday’s example",
+    "delay": 1,
+    "results": [
+      {
+        "text": "Mr. Reyes uses his own calculation. Two students volunteer different approaches.",
+        "change": {
+          "repair": 7,
+          "belonging": 4,
+          "nia>reyes": 9
+        },
+        "reason": "",
+        "when": {
+          "specific": true
+        }
+      },
+      {
+        "text": "The names are covered. A student recognizes a friend’s doodle anyway.",
+        "change": {
+          "repair": -5,
+          "nia>reyes": -4
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "nickname": {
+    "title": "At the lunch tables",
+    "delay": 5,
+    "results": [
+      {
+        "text": "A friend asks for “Professor.” Eli answers, “Her name’s Nia,” and moves on. Mr. Chen hears it twice this week.",
+        "change": {
+          "kept": true,
+          "repair": 6,
+          "belonging": 5,
+          "nia>eli": 9
+        },
+        "reason": "",
+        "when": {
+          "peerPlan": true,
+          "practiced": true
+        }
+      },
+      {
+        "text": "Eli looks to Mr. Chen for help, then uses Nia’s name. The table moves on.",
+        "change": {
+          "kept": true,
+          "repair": 5,
+          "belonging": 4,
+          "nia>eli": 5
+        },
+        "reason": "",
+        "when": {
+          "peerPlan": true,
+          "backed": true
+        }
+      },
+      {
+        "text": "Eli stops using the nickname. When a friend says it, he looks down at his tray. His plan needs support.",
+        "change": {
+          "repair": 1
+        },
+        "reason": "",
+        "when": {
+          "peerPlan": true
+        }
+      },
+      {
+        "text": "Eli stops using the nickname. Two others keep it going. The lunch supervisor requests a plan.",
+        "change": {
+          "belonging": -4
+        },
+        "reason": "Listen for the difference between an intention and a commitment."
+      }
+    ]
+  },
+  "pressure": {
+    "title": "A missed check-in",
+    "delay": 2,
+    "results": [
+      {
+        "text": "Nia skips your office and asks the counselor whether participation affects grades.",
+        "change": {
+          "nia>you": -5,
+          "belonging": -4
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "lab": {
+    "title": "The next lesson",
+    "delay": 1,
+    "results": [
+      {
+        "text": "The example is new. Nia completes the lab but Mr. Reyes calls on everyone around her.",
+        "change": {
+          "repair": 6,
+          "nia>reyes": 4
+        },
+        "reason": "",
+        "when": {
+          "practice": true
+        }
+      },
+      {
+        "text": "Mr. Reyes stops showing student work entirely. He avoids calling on Nia.",
+        "change": {
+          "belonging": -4
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "hand": {
+    "title": "A hand in the air",
+    "delay": 3,
+    "results": [
+      {
+        "text": "Nia volunteers a calculation. Mr. Reyes calls on her. She stays at the board for a second problem.",
+        "change": {
+          "handled": true,
+          "belonging": 10,
+          "repair": 8,
+          "nia>reyes": 10,
+          "reyes>nia": 4
+        },
+        "reason": "",
+        "when": {
+          "participation": true
+        }
+      },
+      {
+        "text": "Nia stops raising her hand after two more missed turns.",
+        "change": {
+          "belonging": -7,
+          "nia>reyes": -6
+        },
+        "reason": ""
+      }
+    ]
+  },
+  "circleCheck": {
+    "title": "Friday · Back at the lab benches",
+    "delay": 3,
+    "results": [
+      {
+        "when": {
+          "agreement": true,
+          "round": true
+        },
+        "text": "Three lab teams report trying the hint-or-time question. A student who passed writes, “Keep the hand signal.” One team still wants more practice.",
+        "change": {
+          "adopted": true,
+          "belonging": 7,
+          "repair": 5
+        }
+      },
+      {
+        "when": {
+          "agreement": true
+        },
+        "text": "Two teams tried the signal. Val reports that quieter students still get interrupted. The group schedules another practice round.",
+        "change": {
+          "adopted": true,
+          "belonging": 3
+        }
+      },
+      {
+        "text": "Val brings back a question from a quiet-work student. “Can we choose a lab partner who waits?” The class still needs a shared plan.",
+        "change": {
+          "care": 3
+        }
+      }
+    ]
+  },
+  "recordCheck": {
+    "title": "Friday · The referral",
+    "delay": 3,
+    "results": [
+      {
+        "text": "Mr. Reyes added the projection and the laughter to his account. His note distinguishes what he heard from what he could not hear.",
+        "change": {
+          "corrected": true,
+          "repair": 4
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "title": "Tuesday · Two exit slips",
+    "delay": 2,
+    "results": [
+      {
+        "text": "One student writes, “Seeing his lab book helped.” Another asks, “Can we get a minute to think before anybody calls on us?” Mr. Reyes adds a pause to his next lesson.",
+        "change": {
+          "repair": 4,
+          "belonging": 3
+        }
+      }
+    ]
+  },
+  "pulse": {
+    "delay": 1,
+    "title": "Anonymous replies",
+    "results": [
+      {
+        "text": "One student wants a chance to correct their work first. Another asks to have every example typed.",
+        "change": {
+          "pattern": true,
+          "care": 2
+        },
+        "reason": "Listen for the difference between an intention and a commitment."
+      }
+    ]
+  },
+  "monitoring": {
+    "delay": 2,
+    "title": "Friday lunch duty",
+    "results": [
+      {
+        "text": "Mr. Chen heard no nickname on his shift. He will check with the next duty team too.",
+        "change": {
+          "belonging": 3
+        },
+        "reason": "",
+        "when": {
+          "kept": true
+        }
+      },
+      {
+        "text": "Mr. Chen interrupted the nickname twice. He has asked the duty team to keep checking next week.",
+        "change": {
+          "care": 3
+        },
+        "reason": "Listen for the difference between an intention and a commitment."
+      }
+    ]
+  }
+}

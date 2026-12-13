@@ -1,0 +1,550 @@
+{
+  "check": {
+    "day": 6,
+    "who": "nia",
+    "title": "Monday again",
+    "context": "You find Nia tuning a motor before robotics.",
+    "lines": [
+      {
+        "when": {
+          "breach": true
+        },
+        "text": "You told him I cried. Why would I tell you anything else?"
+      },
+      {
+        "when": {
+          "returned": false
+        },
+        "text": "I got my lab credit. I missed the motor test."
+      },
+      {
+        "when": {
+          "peer": true
+        },
+        "text": "Eli’s still saying “Professor” when I put my hand up."
+      },
+      {
+        "text": "There’s something else. A kid called me Professor again."
+      }
+    ],
+    "coach": "What has your last decision cost her?",
+    "choices": [
+      {
+        "tool": "Own the breach",
+        "label": "I shared something private. I’m sorry. What boundary should I honor now?",
+        "next": "eli",
+        "replies": [
+          {
+            "text": "Don’t use my name. The comments are still happening. Talk about the comments.",
+            "change": {
+              "peer": true,
+              "ownership": 7,
+              "nia>you": 7,
+              "owned": true
+            },
+            "reason": "Acknowledgment opens a door. Trust takes longer to return."
+          }
+        ],
+        "when": {
+          "breach": true
+        },
+        "id": "a"
+      },
+      {
+        "tool": "Check in",
+        "label": "How has it been going back to class?",
+        "next": "eli",
+        "replies": [
+          {
+            "text": "I’d rather talk to someone else.",
+            "change": {
+              "nia>you": -4,
+              "care": -3,
+              "ally": true
+            },
+            "reason": "The breach still needs attention.",
+            "when": {
+              "breach": true
+            }
+          },
+          {
+            "text": "Eli keeps saying Professor. Please don’t quote me to him.",
+            "change": {
+              "peer": true,
+              "care": 6,
+              "nia>you": 6
+            },
+            "reason": "She has named an ongoing concern. You have no permission to quote her."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "Support",
+        "label": "Would you prefer a different adult to check in?",
+        "next": "eli",
+        "replies": [
+          {
+            "text": "The counselor, please. I still want the comments to stop.",
+            "change": {
+              "voice": 6,
+              "nia>you": 3,
+              "ally": true
+            },
+            "reason": "A student may prefer another trusted adult."
+          }
+        ],
+        "id": "c"
+      }
+    ],
+    "end": false
+  },
+  "eli": {
+    "day": 7,
+    "who": "eli",
+    "title": "The laugh",
+    "context": "A lunch supervisor independently reports hearing Eli call out “Professor” as Nia passed. You speak privately about what the supervisor heard.",
+    "lines": [
+      {
+        "text": "It’s a nickname. People laughed."
+      }
+    ],
+    "coach": "How could you help Eli notice the impact without revealing Nia’s account?",
+    "choices": [
+      {
+        "tool": "Perspective",
+        "label": "What happened right after you said it?",
+        "next": "lunch",
+        "replies": [
+          {
+            "text": "She put her hand down. I remember because I was going to ask her for the answer.",
+            "change": {
+              "peer": true,
+              "ownership": 6,
+              "eli.readiness": 15,
+              "eli>you": 6
+            },
+            "reason": "Eli identified a change he can make independently."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Boundary",
+        "label": "I need the nickname to stop. Can you commit to that?",
+        "next": "lunch",
+        "replies": [
+          {
+            "text": "I can stop saying it. But I didn’t make the whole table laugh by myself.",
+            "change": {
+              "ownership": 4,
+              "eli.readiness": 4
+            },
+            "reason": "A clear limit can stop one behavior while leaving group dynamics unchanged."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "Connection",
+        "label": "Can we talk about what the lunch supervisor heard? You can take a break.",
+        "next": "lunch",
+        "replies": [
+          {
+            "text": "Okay. Are you going to tell my friends what I say here?",
+            "change": {
+              "eli>you": 6,
+              "voice": 3
+            },
+            "reason": "He is asking who will hear his account."
+          }
+        ],
+        "id": "c"
+      }
+    ],
+    "end": false
+  },
+  "prepare": {
+    "day": 8,
+    "who": "reyes",
+    "title": "Before an invitation",
+    "context": "The teacher offers a meeting. You explain that Nia may choose another option.",
+    "lines": [
+      {
+        "text": "I’d like to explain why I did it."
+      }
+    ],
+    "coach": "What can he offer without asking Nia for reassurance?",
+    "choices": [
+      {
+        "tool": "Rehearsal",
+        "label": "What could you own before explaining your intention?",
+        "next": "invite",
+        "replies": [
+          {
+            "text": "I put a student’s work up without checking. I can change that even if she never meets me.",
+            "change": {
+              "ready": true,
+              "ownership": 6,
+              "reyes.readiness": 10
+            },
+            "reason": "He can name his responsibility.",
+            "when": {
+              "reyes.readiness": 53
+            }
+          },
+          {
+            "text": "I still think everyone misunderstood. Could you help me think this through first?",
+            "change": {
+              "reyes.readiness": 6,
+              "care": 3
+            },
+            "reason": "He needs more preparation."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Indirect repair",
+        "label": "Try a written plan for the next lesson. We can leave a meeting off the calendar.",
+        "next": "invite",
+        "replies": [
+          {
+            "text": "I’ll draft a plan. I’m thinking about using my own work and a private opt-in.",
+            "change": {
+              "practice": false,
+              "ownership": 7
+            },
+            "reason": "An instructional change can proceed independently of dialogue."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "invite": {
+    "day": 9,
+    "who": "nia",
+    "title": "The invitation",
+    "context": "Nia chooses a private check-in. If she requested a counselor, the counselor leads and relays her answer with permission. Participation has no bearing on her lab place.",
+    "lines": [
+      {
+        "when": {
+          "nia>you": 60
+        },
+        "text": "If we talk, can I leave whenever I want?"
+      },
+      {
+        "text": "I don’t want to sit down with him."
+      }
+    ],
+    "coach": "How would she know that declining is a real choice?",
+    "choices": [
+      {
+        "tool": "Consent",
+        "label": "Yes. You can leave or decline. Would you like an invitation?",
+        "next": "route",
+        "replies": [
+          {
+            "text": "Ten minutes. No audience. Ask me again before we start.",
+            "change": {
+              "consent": true,
+              "voice": 6
+            },
+            "reason": "Her agreement has limits."
+          }
+        ],
+        "when": {
+          "nia>you": 60
+        },
+        "id": "a"
+      },
+      {
+        "tool": "Shuttle",
+        "label": "Could I bring you his plan privately and leave it there?",
+        "next": "route",
+        "replies": [
+          {
+            "text": "Yes. I can read it on my own.",
+            "change": {
+              "voice": 7,
+              "nia>you": 4
+            },
+            "reason": "She chose an indirect exchange."
+          }
+        ],
+        "id": "b"
+      },
+      {
+        "tool": "Schedule",
+        "label": "I’ve set aside Friday for you both. I think it’ll help.",
+        "next": "route",
+        "replies": [
+          {
+            "text": "So it’s already decided?",
+            "change": {
+              "pressure": true,
+              "voice": -9,
+              "nia>you": -10
+            },
+            "reason": "Announcing a meeting can sound like an order.",
+            "schedule": [
+              "pressure"
+            ]
+          }
+        ],
+        "id": "c"
+      }
+    ],
+    "end": false
+  },
+  "route": {
+    "day": 10,
+    "who": "nia",
+    "title": "Friday’s choice",
+    "context": "You offer a final check before taking any action. The teacher is in his classroom.",
+    "lines": [
+      {
+        "when": {
+          "consent": true,
+          "ready": true
+        },
+        "text": "I’m willing to talk. Just the three of us."
+      },
+      {
+        "when": {
+          "pressure": true
+        },
+        "text": "Can you cancel it?"
+      },
+      {
+        "when": {
+          "consent": true
+        },
+        "text": "If he isn’t ready, I can wait."
+      },
+      {
+        "text": "I’d like to read the plan by myself."
+      }
+    ],
+    "coach": "What would count as repair if nobody met today?",
+    "choices": [
+      {
+        "tool": "Facilitated dialogue",
+        "label": "Let’s meet for ten minutes. We can stop at any time.",
+        "next": "ground",
+        "replies": [
+          {
+            "text": "Okay. I want him to listen first.",
+            "change": {
+              "meeting": true,
+              "direct": true,
+              "voice": 4
+            },
+            "reason": "Both people prepared and Nia confirmed again."
+          }
+        ],
+        "when": {
+          "consent": true,
+          "ready": true
+        },
+        "id": "a"
+      },
+      {
+        "tool": "Separate exchange",
+        "label": "Would you like me to leave his plan for you to read privately instead?",
+        "next": "written",
+        "replies": [
+          {
+            "text": "Okay. Please don’t wait while I read it.",
+            "change": {
+              "voice": 4
+            },
+            "reason": "There is no obligation to respond."
+          }
+        ],
+        "id": "b",
+        "when": {
+          "pressure": false
+        }
+      },
+      {
+        "tool": "Pause",
+        "label": "Would you prefer that I just work with him on the lesson? No meeting today.",
+        "next": "coach",
+        "replies": [
+          {
+            "text": "Good. I want to concentrate on the lab.",
+            "change": {
+              "voice": 4
+            },
+            "reason": "She can return to learning while the adults do their work."
+          }
+        ],
+        "id": "c"
+      },
+      {
+        "id": "reset",
+        "when": {
+          "pressure": true
+        },
+        "label": "I scheduled that without your agreement. I’m sorry. It’s canceled. I’ll work with him directly.",
+        "tool": "Own the pressure",
+        "next": "coach",
+        "replies": [
+          {
+            "text": "Thank you. I want the lesson to change. I don’t want a meeting.",
+            "change": {
+              "ownership": 4,
+              "voice": 4
+            },
+            "reason": "Canceling the meeting restores choice. She may still want reassurance."
+          }
+        ]
+      }
+    ],
+    "end": false
+  },
+  "dialogue": {
+    "day": 10,
+    "who": "reyes",
+    "title": "Ten minutes",
+    "context": "Nia says the laughter hurt. Mr. Reyes turns toward her.",
+    "lines": [
+      {
+        "text": "I’m sorry you felt embarrassed, but I wanted everyone to learn."
+      }
+    ],
+    "coach": "What did he acknowledge? What remains unanswered?",
+    "choices": [
+      {
+        "tool": "Reflect",
+        "label": "Could you say what you heard her describe, and what you’ll change?",
+        "next": "response",
+        "replies": [
+          {
+            "text": "She was identifiable. I’ll ask privately first and use my own example until then.",
+            "change": {
+              "practice": true,
+              "ownership": 7,
+              "nia>reyes": 8
+            },
+            "reason": "He named the impact and a specific change."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Close",
+        "label": "Leave the apology as it stands. Ask whether anyone needs a pause.",
+        "next": "response",
+        "replies": [
+          {
+            "text": "Thank you. I hope we can move on.",
+            "change": {
+              "care": -3
+            },
+            "reason": "You protected the time limit but left his response unexplored."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "written": {
+    "day": 10,
+    "who": "reyes",
+    "title": "On paper",
+    "context": "Mr. Reyes hands you a draft to give Nia.",
+    "lines": [
+      {
+        "text": "I wrote that my door is always open. Is that enough?"
+      }
+    ],
+    "coach": "Does the letter leave work for Nia?",
+    "choices": [
+      {
+        "tool": "Concrete repair",
+        "label": "What will you do differently even if she never replies?",
+        "next": "letter",
+        "replies": [
+          {
+            "text": "I’ll add that I’ll use my own work unless someone opts in.",
+            "change": {
+              "practice": true,
+              "ownership": 6,
+              "draft": true
+            },
+            "reason": "He puts a change in writing."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Deliver",
+        "label": "I’ll pass it along without asking her to reply.",
+        "next": "letter",
+        "replies": [
+          {
+            "text": "Thanks. I’ll let her decide.",
+            "change": {
+              "voice": 5,
+              "draft": true
+            },
+            "reason": "The invitation leaves her free to decline."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "coach": {
+    "day": 10,
+    "who": "reyes",
+    "title": "Teaching from mistakes",
+    "context": "You and Mr. Reyes work through his next lesson.",
+    "lines": [
+      {
+        "text": "How do I teach from real mistakes now?"
+      }
+    ],
+    "coach": "What can change in the environment?",
+    "choices": [
+      {
+        "tool": "Model",
+        "label": "Try a composite example using several errors in your own handwriting.",
+        "next": "trialRun",
+        "replies": [
+          {
+            "text": "That would work. I’ll make one for Monday.",
+            "change": {
+              "practice": true,
+              "ownership": 6
+            },
+            "reason": "The lesson can continue without identifying anyone."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Listening",
+        "label": "What would you like your class to learn about mistakes?",
+        "next": "trialRun",
+        "replies": [
+          {
+            "text": "That even a strong student gets stuck.",
+            "change": {
+              "care": 4
+            },
+            "reason": "You clarified his goal. The method is still open."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  }
+}

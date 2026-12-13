@@ -1,0 +1,580 @@
+{
+  "bench": {
+    "day": 11,
+    "who": "val",
+    "title": "A tray of oranges",
+    "context": "Monday. June has saved two seats. A student taps three notes on a bottle. Val turns her press badge over.",
+    "lines": [
+      {
+        "text": "Remember what this means?",
+        "when": {
+          "signal": true
+        }
+      },
+      {
+        "text": "Can somebody else deal with that sound?"
+      }
+    ],
+    "coach": "Who has to move when something happens?",
+    "choices": [
+      {
+        "tool": "Support in place",
+        "label": "Ask the duty adult to interrupt the tune quietly. Let Val choose where to sit.",
+        "next": "club",
+        "replies": [
+          {
+            "text": "I’m going to sit with June. Please ask them to stay nearby.",
+            "change": {
+              "ally": true,
+              "belonging": 4
+            },
+            "reason": "The adult takes responsibility without naming her.",
+            "schedule": [
+              "seatCheck"
+            ]
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Companion",
+        "label": "Offer to walk with her and June somewhere quieter today.",
+        "next": "club",
+        "replies": [
+          {
+            "text": "Let’s try the courtyard. June can bring the proofs.",
+            "change": {
+              "support": true,
+              "voice": 3
+            },
+            "reason": "She has company. The cafeteria still needs attention.",
+            "schedule": [
+              "seatCheck"
+            ]
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "club": {
+    "day": 11,
+    "who": "nia",
+    "title": "Before the premiere",
+    "context": "Nia and the film club are editing a robotics reel. A student agreed to a classroom viewing. The team wants it on the public channel. Val has chosen to stay out of the discussion.",
+    "lines": [
+      {
+        "text": "Can we talk about permission without everybody knowing why we’re talking about it?"
+      }
+    ],
+    "coach": "Can this lesson stand on its own?",
+    "choices": [
+      {
+        "tool": "Community circle",
+        "label": "Invite an optional film club circle using a fictional rehearsal clip. Offer quiet work instead.",
+        "next": "open",
+        "replies": [
+          {
+            "text": "I’ll bring the old lens cap. We can pass that around.",
+            "change": {
+              "circle": true,
+              "voice": 3
+            },
+            "reason": "You leave the private case outside the circle."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Small workshop",
+        "label": "Use a voluntary editing exercise with a paper storyboard and no real footage.",
+        "next": "workshop",
+        "replies": [
+          {
+            "text": "I’ll draw the storyboard. We can change the last frame together.",
+            "change": {
+              "studio": true
+            },
+            "reason": "The same skill can be rehearsed at an editing desk."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "open": {
+    "day": 12,
+    "who": "nia",
+    "title": "The lens cap",
+    "context": "Tuesday. The cameras are off. Nia co-keeps. People may pass, leave or write. You explain privacy limits and invite agreements.",
+    "lines": [
+      {
+        "text": "What’s one picture of yourself that you actually like? Mine’s the one where our robot finally moved. Half my face is missing."
+      }
+    ],
+    "coach": "How can a small opening question help people practice choice?",
+    "choices": [
+      {
+        "tool": "Opening round",
+        "label": "Share a brief memory of a photo you chose to keep. Pass the cap to Eli.",
+        "next": "pass",
+        "replies": [
+          {
+            "text": "I like that you kept the blurry one.",
+            "change": {
+              "belonging": 3
+            },
+            "reason": "You model personal choice."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Model a pass",
+        "label": "Pass the cap to Eli without explaining why.",
+        "next": "pass",
+        "replies": [
+          {
+            "text": "Thanks. Nobody has to explain a pass.",
+            "change": {
+              "voice": 3
+            },
+            "reason": "The adult models the same option as everyone else."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false,
+    "holder": "nia"
+  },
+  "pass": {
+    "day": 12,
+    "who": "eli",
+    "title": "A turn in silence",
+    "context": "Eli looks at the underside of the lens cap. Malik leans across as if to ask a question.",
+    "lines": [
+      {
+        "text": "Pass."
+      }
+    ],
+    "coach": "Can silence be a complete contribution?",
+    "choices": [
+      {
+        "tool": "Protect the turn",
+        "label": "Let the cap travel to Malik without asking why.",
+        "next": "circleCase",
+        "replies": [
+          {
+            "text": "Thanks.",
+            "change": {
+              "pass": true,
+              "voice": 5
+            },
+            "reason": "Eli remains in the group."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Offer a return",
+        "label": "Ask if he wants a second turn at the end.",
+        "next": "circleCase",
+        "replies": [
+          {
+            "text": "I’d rather just pass.",
+            "change": {
+              "voice": -2
+            },
+            "reason": "You move on. Even a kind question can attract unwanted attention."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false,
+    "holder": "eli"
+  },
+  "circleCase": {
+    "day": 12,
+    "who": "malik",
+    "title": "A bigger audience",
+    "context": "Each member has had a turn. Nia offers a fictional example. A drummer agreed to a rehearsal video for the band. A recruiter asks for the clip.",
+    "lines": [
+      {
+        "text": "I’d want the recruiter to see me. What if the drummer loses a scholarship because we wait?"
+      }
+    ],
+    "coach": "Can a potential benefit stand in for a decision?",
+    "choices": [
+      {
+        "tool": "New round",
+        "label": "Invite everyone to name who could say yes to the new audience.",
+        "next": "second",
+        "replies": [
+          {
+            "text": "The drummer. I guess there might be people behind the drummer too.",
+            "change": {
+              "care": 4
+            },
+            "reason": "The question changes who is visible."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Reflect",
+        "label": "You’re worried the chance might disappear. What could we do before the deadline?",
+        "next": "second",
+        "replies": [
+          {
+            "text": "We could ask privately and send an audio sample we already have permission to use if they say no.",
+            "change": {
+              "care": 4
+            },
+            "reason": "A backup can reduce pressure."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false,
+    "holder": "malik"
+  },
+  "second": {
+    "day": 12,
+    "who": "eli",
+    "title": "The person behind the drums",
+    "context": "The cap returns to Eli. This time he holds it.",
+    "lines": [
+      {
+        "text": "What if somebody said yes in the room because the whole band was looking at them?"
+      }
+    ],
+    "coach": "Who has power over the final export?",
+    "choices": [
+      {
+        "tool": "Test an agreement",
+        "label": "Ask the group to try private previews and a fresh yes for each audience. Invite objections in writing.",
+        "next": "out",
+        "replies": [
+          {
+            "text": "One card asks for a stop button until the moment we publish. I’ll add that.",
+            "change": {
+              "rule": true,
+              "permission": true,
+              "ownership": 5
+            },
+            "reason": "The group accepts a trial with a way to reconsider."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Invite dissent",
+        "label": "Ask everyone what they still need before adopting any rule.",
+        "next": "out",
+        "replies": [
+          {
+            "text": "We’re split about deadlines. We should test it before we vote.",
+            "change": {
+              "voice": 3
+            },
+            "reason": "You keep the unresolved question visible."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false,
+    "holder": "eli"
+  },
+  "out": {
+    "day": 12,
+    "who": "nia",
+    "title": "Last round",
+    "context": "The bell is three minutes away. The last round asks what each person will do before the next export.",
+    "lines": [
+      {
+        "text": "I can be the second person who checks the permissions."
+      }
+    ],
+    "coach": "What will be different when the deadline is real?",
+    "choices": [
+      {
+        "tool": "Name an owner",
+        "label": "Confirm who can hold publication and ask for a backup editor.",
+        "next": "screen",
+        "replies": [
+          {
+            "text": "The adviser can stop it. I’ll double-check every name.",
+            "change": {
+              "backup": true,
+              "ownership": 4
+            },
+            "reason": "There is an owner for the final check."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Written close",
+        "label": "Invite private notes from the quiet-work group before deciding roles.",
+        "next": "screen",
+        "replies": [
+          {
+            "text": "They want a copy of the preview too.",
+            "change": {
+              "voice": 3
+            },
+            "reason": "More people can contribute. There is no second reviewer yet."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false,
+    "holder": "nia"
+  },
+  "workshop": {
+    "day": 12,
+    "who": "nia",
+    "title": "Two paper screens",
+    "context": "Tuesday. Nia draws a classroom on one card and a public channel on another. Eli places a paper drummer between them.",
+    "lines": [
+      {
+        "text": "The drummer agreed to the classroom. The sponsor wants the public channel. Where does the drummer go?"
+      }
+    ],
+    "coach": "Can the editor work with uncertainty without treating it as permission?",
+    "choices": [
+      {
+        "tool": "Practice a veto",
+        "label": "Keep the drummer in the classroom cut. Rehearse asking privately about the public cut.",
+        "next": "screen",
+        "replies": [
+          {
+            "text": "I’ll check the final export with the editor. A blank box means keep it out.",
+            "change": {
+              "rule": true,
+              "backup": true,
+              "permission": true,
+              "ownership": 5
+            },
+            "reason": "You practice two versions for two audiences."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Alternate edit",
+        "label": "Build a public version with no identifiable people. Leave the bigger rule for another day.",
+        "next": "screen",
+        "replies": [
+          {
+            "text": "I can replace the shot with the drumstick marks on the floor.",
+            "change": {
+              "care": 3
+            },
+            "reason": "The team has one solution without a general agreement."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "screen": {
+    "day": 13,
+    "who": "eli",
+    "title": "Six minutes to air",
+    "context": "Wednesday. A robotics student withdraws permission for the public reel. Their face appears in a trophy reflection.",
+    "lines": [
+      {
+        "text": "I can cut the interview. Nobody will notice the reflection unless they know where to look."
+      }
+    ],
+    "coach": "What happens when someone changes their mind at the last possible moment?",
+    "choices": [
+      {
+        "tool": "Hold the export",
+        "label": "Stop the upload. Swap in the robot close-up and review the reflection together.",
+        "next": "booth",
+        "replies": [
+          {
+            "text": "We missed the opening slot by a minute. The student checked the replacement and said yes.",
+            "change": {
+              "test": true,
+              "repair": 6
+            },
+            "reason": "A deadline moved. The student’s decision held."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Delegate",
+        "label": "Hand the export to the club and ask them to use the process they chose.",
+        "next": "booth",
+        "replies": [
+          {
+            "text": "The check caught the reflection. We used the wide shot of the empty lab instead.",
+            "change": {
+              "test": true,
+              "ownership": 6
+            },
+            "reason": "The trial worked under pressure.",
+            "when": {
+              "rule": true,
+              "backup": true
+            }
+          },
+          {
+            "text": "The adviser caught it in the preview queue. We pulled the entire segment. We need a clearer handoff.",
+            "change": {
+              "care": 2
+            },
+            "reason": "The clip did not air. The process still depends on an adult."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "booth": {
+    "day": 14,
+    "who": "val",
+    "title": "Behind the camera",
+    "context": "Thursday. The yearbook booth has a hand-painted sign. “You choose the picture.” Val is checking a light meter.",
+    "lines": [
+      {
+        "when": {
+          "crop": true
+        },
+        "text": "Remember the kid with the spilled drink? He brought his brother back for another picture. I’m glad nobody saw the rest of the video here."
+      },
+      {
+        "text": "People keep asking if I’m brave enough to get back in front of a camera. I was the photographer."
+      }
+    ],
+    "coach": "Who gets to define returning to normal?",
+    "choices": [
+      {
+        "tool": "Restore authorship",
+        "label": "What do you want your job to be on Friday?",
+        "next": "last",
+        "replies": [
+          {
+            "text": "I want to take the sibling pictures. June can run the sign-up sheet.",
+            "change": {
+              "choice": true,
+              "voice": 5
+            },
+            "reason": "She names the role she wants."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Offer time",
+        "label": "Would you like me to arrange a substitute so you can have the day off?",
+        "next": "last",
+        "replies": [
+          {
+            "text": "I’ll call you if I need one. Please don’t give away my spot.",
+            "change": {
+              "care": 1
+            },
+            "reason": "An offer to help can sound like another removal."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "last": {
+    "day": 15,
+    "who": "brooks",
+    "title": "The open item",
+    "context": "Friday. Both school links are down. The adviser has no way to count offline copies.",
+    "lines": [
+      {
+        "text": "What exactly am I signing off on?"
+      }
+    ],
+    "coach": "Which outcome can you confirm? Who will take the next report?",
+    "choices": [
+      {
+        "tool": "Keep a contact",
+        "label": "Document the known removals and keep a private reporting contact open with a named owner.",
+        "next": "end",
+        "replies": [
+          {
+            "text": "I’ll own it. The duty team will check next Tuesday. Val won’t have to search for copies.",
+            "change": {
+              "owner": true,
+              "ownership": 5
+            },
+            "reason": "You distinguish ongoing support from an impossible guarantee."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Close the takedown",
+        "label": "Mark the known links removed. Leave further reports to the ordinary referral system.",
+        "next": "end",
+        "replies": [
+          {
+            "text": "I’ll close those two entries. The next report will start a new file.",
+            "change": {
+              "ownership": 1
+            },
+            "reason": "The known items are closed. Someone may have to retell the story."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "end": {
+    "day": 15,
+    "who": "val",
+    "title": "The photograph",
+    "context": "At the booth Val hands you the print she carried into your office fifteen school days ago.",
+    "lines": [
+      {
+        "when": {
+          "choice": true,
+          "return": true,
+          "crop": true
+        },
+        "text": "He picked the one where his brother’s laughing. I asked twice. Once for the print and once for the yearbook. He said yes to the print. That’s the only place you’ll see it."
+      },
+      {
+        "text": "The brothers picked this one for the yearbook. There’s another where they’re laughing so hard you can’t see their eyes. That one’s just for them.",
+        "when": {
+          "choice": true,
+          "return": true
+        }
+      },
+      {
+        "text": "I took forty pictures today. June brought my lunch outside. I still hear that song in the cafeteria.",
+        "when": {
+          "choice": true
+        }
+      },
+      {
+        "text": "You know what I like about a contact sheet? You can see everything that happened before and after the frame somebody picked."
+      }
+    ],
+    "coach": "Whose permission did you seek when the audience changed? Which part of this story still belongs only to Val?",
+    "choices": [],
+    "end": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "nia": {
+    "name": "Nia Bell",
+    "role": "Sophomore · Robotics",
+    "image": 0,
+    "bio": "Wants to design machines that can pick fruit without bruising it."
+  },
+  "reyes": {
+    "name": "Daniel Reyes",
+    "role": "Chemistry teacher",
+    "image": 1,
+    "bio": "Keeps a folder of common mistakes to teach from."
+  },
+  "eli": {
+    "name": "Eli Hart",
+    "role": "Sophomore · Film club",
+    "image": 2,
+    "bio": "Edits the school news. Lunch is usually his editing hour."
+  },
+  "brooks": {
+    "name": "Angela Brooks",
+    "role": "Principal",
+    "image": 5,
+    "bio": "A former counselor. Meets with department chairs on Fridays."
+  },
+  "val": {
+    "name": "Val Cruz",
+    "role": "Peer circle keeper · Junior",
+    "image": 3,
+    "bio": "Designs the yearbook. Co-facilitates Thursday advisory circles."
+  }
+}

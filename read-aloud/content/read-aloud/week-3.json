@@ -1,0 +1,199 @@
+{
+  "observe": {
+    "day": 11,
+    "who": "nia",
+    "title": "The invisible seat",
+    "context": "Nia catches you after chemistry.",
+    "lines": [
+      {
+        "text": "Now he never calls on me. I know he’s trying to help. But I know the answers."
+      }
+    ],
+    "coach": "What is the difference between being protected and being included?",
+    "choices": [
+      {
+        "tool": "Participation",
+        "label": "How would you like him to know when to call on you?",
+        "next": "prep",
+        "replies": [
+          {
+            "text": "If my hand is up, call on me like anybody else. You can tell him that.",
+            "change": {
+              "participation": true,
+              "voice": 6,
+              "nia>you": 5
+            },
+            "reason": "You pass on the specific request with permission.",
+            "schedule": [
+              "hand"
+            ]
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Wait",
+        "label": "Would you like a few more days to see what changes?",
+        "next": "prep",
+        "replies": [
+          {
+            "text": "I guess. I miss doing problems on the board.",
+            "change": {
+              "care": 1
+            },
+            "reason": "Waiting gives time but leaves her needs unresolved.",
+            "schedule": [
+              "hand"
+            ]
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "school": {
+    "day": 13,
+    "who": "brooks",
+    "title": "Beyond chemistry",
+    "context": "During a department review the principal asks about using student work.",
+    "lines": [
+      {
+        "text": "Should we be doing something across the school?"
+      }
+    ],
+    "coach": "How could the school learn without retelling a student’s story?",
+    "choices": [
+      {
+        "tool": "Shared practice",
+        "label": "Invite students and teachers to draft an opt-in process using fictional examples.",
+        "next": "table",
+        "replies": [
+          {
+            "text": "I’ll put it on Friday’s agenda and request anonymous input.",
+            "change": {
+              "ownership": 5,
+              "brooks>you": 5,
+              "brooks.readiness": 6,
+              "pilot": true
+            },
+            "reason": "The school can address a pattern while protecting privacy."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Local trial",
+        "label": "Try a month in chemistry first and invite anonymous feedback.",
+        "next": "table",
+        "replies": [
+          {
+            "text": "I’ll ask the department chair to check back in a month.",
+            "change": {
+              "care": 4,
+              "brooks>you": 4,
+              "pilot": true,
+              "trialSchool": true
+            },
+            "reason": "A smaller trial can reveal unintended effects."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "follow": {
+    "day": 14,
+    "who": "nia",
+    "title": "Checking back",
+    "context": "You check in privately after the lab.",
+    "lines": [
+      {
+        "when": {
+          "handled": true,
+          "kept": true
+        },
+        "text": "He called on me when I put my hand up. And at lunch Eli used my name. It was such a small thing."
+      },
+      {
+        "when": {
+          "handled": true
+        },
+        "text": "Getting back to the board felt good. I’m still thinking about the jokes."
+      },
+      {
+        "text": "I sit there and take notes now. It’s quieter."
+      }
+    ],
+    "coach": "What would you check again, and who should do it?",
+    "choices": [
+      {
+        "tool": "Follow-up",
+        "label": "Who would you like to check in with next week?",
+        "next": "review",
+        "replies": [
+          {
+            "text": "The counselor on Tuesday. Please let her know I’ll come by.",
+            "change": {
+              "review": true,
+              "voice": 4,
+              "repair": 3
+            },
+            "reason": "A concrete check-in is planned. Its outcome remains unknown."
+          }
+        ],
+        "id": "a"
+      },
+      {
+        "tool": "Close contact",
+        "label": "I’ll leave the door open if you want to come back.",
+        "next": "review",
+        "replies": [
+          {
+            "text": "Okay. I’ll keep that in mind.",
+            "change": {
+              "voice": 2
+            },
+            "reason": "She controls contact but must initiate it herself."
+          }
+        ],
+        "id": "b"
+      }
+    ],
+    "end": false
+  },
+  "end": {
+    "day": 15,
+    "who": "nia",
+    "title": "After the bell",
+    "context": "Friday. Nia puts her notebook in her backpack.",
+    "lines": [
+      {
+        "when": {
+          "handled": true,
+          "kept": true
+        },
+        "text": "I had my hand up before he even finished the question. June said, “Save some for the rest of us.” This time I laughed too."
+      },
+      {
+        "when": {
+          "handled": true
+        },
+        "text": "I got to show my work on the board. I still walk the long way around the lunch tables."
+      },
+      {
+        "when": {
+          "review": true
+        },
+        "text": "I’ll talk to the counselor Tuesday. I want to work out how to get a turn again."
+      },
+      {
+        "text": "I’m in the room. That’s different from getting to be part of it."
+      }
+    ],
+    "coach": "What evidence of repair came from Nia herself? What would you check in a month?",
+    "choices": [],
+    "end": true
+  }
+}

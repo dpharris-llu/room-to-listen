@@ -1,0 +1,10 @@
+[hidden]{display:none!important}
+.library{padding-top:clamp(20px,4vh,42px)}.library h1{font-size:clamp(36px,5vw,54px);margin:8px 0 12px}.library p{max-width:720px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cases article{display:flex;flex-direction:column;background:var(--paper);border:3px solid;box-shadow:5px 5px;padding:0;margin:14px 0;overflow:visible}
+.cover{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3px;background:var(--ink);border-bottom:3px solid}
+.cover img{display:block;box-shadow:none;border:none;width:100%;height:clamp(170px,20vw,245px);object-fit:cover;object-position:50% 34%}
+.cover small{position:absolute;left:10px;bottom:10px;transform:rotate(-3deg);padding:5px 10px;background:var(--sun);border:2px solid}
+.copy{display:flex;flex-direction:column;padding:20px;flex:1}.copy p{font:20px/1.35 Georgia;flex:1}.copy h2{font-size:36px}
+.copy button{margin-top:14px;width:100%}.library footer{display:block}.library .bar{display:flex;gap:3px;margin:9px 0}.bar span{height:7px;background:#d4cdbd;flex:1}.bar .played{background:#14675e}.library .sum{font-weight:750;color:#10655b}
+@media(max-width:700px){.cases{grid-template-columns:1fr;gap:10px}.cover img{height:150px}.copy{padding:15px}.copy p{font-size:18px}.library{padding-top:16px}nav{flex-wrap:wrap}}
