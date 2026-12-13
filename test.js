@@ -13,9 +13,9 @@ for(const blocked of [false,true]){
  let u=boot(saved,blocked)
  assert(u.see().includes('Read Aloud')&&u.see().includes('The Cut'))
  for(let i=0;i<2;i++){
-  u.menu(i);u.hit('pick-a');u.menu('home')
+  u.menu('file-'+i);assert(u.see().includes('Intake note'));assert(!u.status(i).started);u.menu(i);u.hit('pick-a');u.menu('home')
  }
- assert.equal(u.see().match(/Continue case →/g).length,2)
+ assert.equal(u.see().match(/In progress/g).length,2)
  if(!blocked)u=boot(saved)
  u.menu(0);assert(u.see().includes('transcript'))
  u.hit('restart');u.hit('reset');u.menu('home')
@@ -24,7 +24,7 @@ for(const blocked of [false,true]){
 }
 const saved={},ui=boot(saved)
 for(let i=0;i<2;i++){
- ui.menu(i)
+ ui.menu('file-'+i);ui.menu(i)
  for(let step=0;step<110&&!ui.status(i).done;step++){
   const id=ui.see().match(/data-a="(pick-[^"]+|go)"/)?.[1]
   assert(id);ui.hit(id)

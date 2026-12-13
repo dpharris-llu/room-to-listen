@@ -14,9 +14,9 @@ for(const dir of dirs){
  const source=dir==='read-aloud'?['engine/conversation.js','engine/core.js','app.js']:['engine.js','app.js']
  cases.push(';(function(registerGame){\nconst data={book:'+JSON.stringify(book).replaceAll('<','\\u003c')+', images:portraits('+JSON.stringify(ids)+')}\n'+source.map(f=>read(dir+'/'+f)).join('\n')+'\n})(registerGame);')
 }
-const js='const art='+JSON.stringify(art)+';\n'+read('menu.js').replace('/*CASES*/',()=>cases.join('\n'))
+const js='const catalog='+JSON.stringify(require('./referrals.json'))+';const art='+JSON.stringify(art)+';\n'+read('menu.js').replace('/*CASES*/',()=>cases.join('\n'))
 const html=read('read-aloud/template.html').replace('Room to Listen • Read Aloud','Room to Listen • Harbor High')
-.replace('</style>',()=>read('menu.css')+'</style>').replace('<nav>','<nav hidden><button class="sun" data-menu="home">Cases</button>')
+.replace('</style>',()=>read('menu.css')+'</style>').replace('<nav>','<nav hidden><button class="sun" data-menu="home">Desk</button>')
 .replace('<footer>','<footer hidden>').replace('Harbor High · Amplify RJ Read Aloud · 1.0','Harbor High · Room to Listen')
 .replace('/*BUNDLE*/',()=>js)
 fs.writeFileSync('index.html',html)
